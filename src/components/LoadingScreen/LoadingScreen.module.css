@@ -1,3 +1,4 @@
+/* Fill the viewport and center the loading card above the site. */
 .loading-screen {
   position: fixed;
   z-index: 60;
@@ -9,6 +10,7 @@
   backdrop-filter: blur(18px);
 }
 
+/* Style the centered loading card using the active theme tokens. */
 .loading-screen__card {
   display: grid;
   justify-items: center;
@@ -21,6 +23,7 @@
   text-align: center;
 }
 
+/* Give the brand name its heading font and emphasis. */
 .loading-screen__brand {
   color: var(--text-primary);
   font-family: var(--font-poppins), sans-serif;
@@ -28,6 +31,7 @@
   font-weight: 600;
 }
 
+/* Size and position the spinner elements. */
 .loading-screen__spinner {
   position: relative;
   display: grid;
@@ -37,6 +41,7 @@
   margin: 1.75rem 0 1.25rem;
 }
 
+/* Animate the spinner ring using theme colors. */
 .loading-screen__ring {
   position: absolute;
   inset: 0;
@@ -48,6 +53,7 @@
   animation: loading-spin 900ms linear infinite;
 }
 
+/* Pulse the spinner center while loading. */
 .loading-screen__center {
   width: 0.65rem;
   aspect-ratio: 1;
@@ -57,6 +63,7 @@
   animation: loading-pulse 1.2s ease-in-out infinite alternate;
 }
 
+/* Present the small loading eyebrow in the theme accent. */
 .loading-screen__eyebrow {
   margin: 0;
   color: var(--color-secondary);
@@ -66,24 +73,28 @@
   text-transform: uppercase;
 }
 
+/* Keep the loader title readable at different viewport sizes. */
 .loading-screen__title {
   margin: 0.5rem 0 0;
   color: var(--text-primary);
   font-size: clamp(1.15rem, 4vw, 1.5rem);
 }
 
+/* Use the muted theme color for the supporting message. */
 .loading-screen__message {
   margin: 0.55rem 0 0;
   color: var(--text-muted);
   font-size: 0.9rem;
 }
 
+/* Arrange the activity dots beneath the loading message. */
 .loading-screen__activity {
   display: flex;
   gap: 0.4rem;
   margin-top: 1.25rem;
 }
 
+/* Animate each activity dot with the shared pulse keyframe. */
 .loading-screen__activity span {
   width: 0.35rem;
   aspect-ratio: 1;
@@ -92,20 +103,24 @@
   animation: loading-pulse 700ms ease-in-out infinite alternate;
 }
 
+/* Stagger the second and third activity dots. */
 .loading-screen__activity span:nth-child(2) {
   animation-delay: 160ms;
 }
 
+/* Finish the dot sequence with the longest stagger. */
 .loading-screen__activity span:nth-child(3) {
   animation-delay: 320ms;
 }
 
+/* Rotate the spinner ring continuously. */
 @keyframes loading-spin {
   to {
     transform: rotate(360deg);
   }
 }
 
+/* Fade and shrink pulsing elements at the end of each cycle. */
 @keyframes loading-pulse {
   to {
     opacity: 0.35;
@@ -113,6 +128,7 @@
   }
 }
 
+/* Respect the visitor’s reduced-motion preference. */
 @media (prefers-reduced-motion: reduce) {
   .loading-screen__ring,
   .loading-screen__center,
