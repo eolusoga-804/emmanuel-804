@@ -7,26 +7,37 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowLeft, faArrowRight } from "@fortawesome/free-solid-svg-icons";
 import styles from "./About.module.css";
 
+// Select work records for the About carousel from the canonical timeline.
+const experienceEntries = portfolioContent.careerTimeline.filter(
+  (entry) => entry.category === "experience",
+);
+
+// Select education records for the About carousel from the same timeline.
+const educationEntries = portfolioContent.careerTimeline.filter(
+  (entry) => entry.category === "education",
+);
+
+// Format selected records consistently for the carousel slide body.
+const formatTimelineEntries = (
+  entries: typeof portfolioContent.careerTimeline,
+) =>
+  entries
+    .map(
+      ({ period, title, organization, description }) =>
+        `${title}\n${organization} | ${period}\n${description}`,
+    )
+    .join("\n\n");
+
 // Build the carousel from centralized portfolio content.
 const slides = [
   ...portfolioContent.aboutSlides,
   {
-    title: `${portfolioContent.aboutSection.experienceSlideTitle}`,
-    body: portfolioContent.experience
-      .map(
-        ({ period, title, organization, description }) =>
-          `${title}\n${organization} | ${period}\n${description}`,
-      )
-      .join("\n\n"),
+    title: portfolioContent.aboutSection.experienceSlideTitle,
+    body: formatTimelineEntries(experienceEntries),
   },
   {
-    title: `${portfolioContent.aboutSection.educationSlideTitle}`,
-    body: portfolioContent.education
-      .map(
-        ({ period, title, organization, description }) =>
-          `${title}\n${organization} | ${period}\n${description}`,
-      )
-      .join("\n\n"),
+    title: portfolioContent.aboutSection.educationSlideTitle,
+    body: formatTimelineEntries(educationEntries),
   },
   {
     title: `${portfolioContent.aboutSection.certificatesLanguagesSlideTitle}`,

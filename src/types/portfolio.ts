@@ -31,6 +31,14 @@ export type TimelineEntry = {
   description: string;
 };
 
+// Classify each shared career record for the page views that use it.
+export type CareerCategory = "education" | "experience" | "learning";
+
+// Add a category while retaining the common timeline fields.
+export type CareerTimelineEntry = TimelineEntry & {
+  category: CareerCategory;
+};
+
 export type Testimonial = {
   author: string;
   role: string;
@@ -78,8 +86,7 @@ export type PortfolioContent = {
     title: string;
     body: string;
   }[];
-  experience: TimelineEntry[];
-  education: TimelineEntry[];
+
   certificates: string[];
   languages: string[];
   skillsMarquees: [SkillGroup, SkillGroup, SkillGroup];
@@ -98,7 +105,7 @@ export type PortfolioContent = {
     title: string;
     description: string;
   }[];
-  careerTimeline: TimelineEntry[];
+  careerTimeline: CareerTimelineEntry[];
   testimonials: Testimonial[];
   statistics: Statistic[];
   faqs: FAQ[];

@@ -86,32 +86,6 @@ export const portfolioContent = {
     },
   ],
 
-  experience: [
-    {
-      period: "October 2020 – December 2025",
-      title: "Graphic Design Intern / Junior Graphic Designer",
-      organization: "Yumarib Concept — Shomolu, Lagos, Nigeria",
-      description:
-        "Designed digital and print marketing materials, social media graphics, branding assets, and web graphics. Collaborated with senior designers, incorporated feedback, and managed assignments to deadlines.",
-    },
-  ],
-
-  education: [
-    {
-      period: "October 2019 – September 2025",
-      title: "B.Sc. Industrial Mathematics",
-      organization: "University of Lagos (UNILAG), Akoka, Lagos",
-      description:
-        "Applied & Computational Mathematics Option; Second Class Lower Division.",
-    },
-    {
-      period: "June 2020 – December 2023",
-      title: "Advanced Diploma in Software Engineering (ADSE)",
-      organization: "Aptech Computer Education, Lagos",
-      description: "Completed with Distinction.",
-    },
-  ],
-
   certificates: [
     "Advanced Diploma in Software Engineering (Distinction) — Aptech Computer Education",
     "Graphic Designing with Adobe Graphic Design Software(s) — Yumarib Concept",
@@ -341,26 +315,34 @@ export const portfolioContent = {
 
   careerTimeline: [
     {
+      // Identify this record as education for the About carousel.
+      category: "education",
       period: "October 2019 – September 2025",
       title: "B.Sc. Industrial Mathematics",
-      organization: "University of Lagos",
+      organization: "University of Lagos (UNILAG), Akoka, Lagos",
       description:
-        "Studied Applied & Computational Mathematics; Second Class Lower Division.",
+        "Applied & Computational Mathematics Option; Second Class Lower Division.",
     },
     {
+      // Identify this record as education for the About carousel.
+      category: "education",
       period: "June 2020 – December 2023",
-      title: "Advanced Diploma in Software Engineering",
-      organization: "Aptech Computer Education",
-      description: "Completed the program with Distinction.",
+      title: "Advanced Diploma in Software Engineering (ADSE)",
+      organization: "Aptech Computer Education, Lagos",
+      description: "Completed with Distinction.",
     },
     {
+      // Preserve the detailed work description from the existing experience array.
+      category: "experience",
       period: "October 2020 – December 2025",
       title: "Graphic Design Intern / Junior Graphic Designer",
-      organization: "Yumarib Concept",
+      organization: "Yumarib Concept — Shomolu, Lagos, Nigeria",
       description:
-        "Worked across branding, promotional materials, social media graphics, and web assets.",
+        "Designed digital and print marketing materials, social media graphics, branding assets, and web graphics. Collaborated with senior designers, incorporated feedback, and managed assignments to deadlines.",
     },
     {
+      // Retain the ongoing development entry as its own category.
+      category: "learning",
       period: "Ongoing",
       title: "Learning and Growing",
       organization: "Independent professional development",
@@ -372,7 +354,7 @@ export const portfolioContent = {
   // No approved testimonial copy or author photos were supplied.
   testimonials: [] as PortfolioContent["testimonials"],
 
-  // The source does not provide portfolio statistics.
+  // Keep these counts aligned with the profile facts shown below.
   statistics: [
     {
       value: 3,
