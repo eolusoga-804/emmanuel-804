@@ -6,7 +6,6 @@ import styles from "./Contact.module.css";
 
 export default function Contact() {
   const { contactPage } = portfolioContent;
-
   const [formNotice, setFormNotice] = useState("");
 
   const { contact } = portfolioContent;
@@ -50,7 +49,7 @@ export default function Contact() {
           data-aos="zoom-in"
           suppressHydrationWarning
         >
-          <p className={styles["contact__eyebrow"]}>Contact</p>
+          <p className={styles["contact__eyebrow"]}>{contactPage.eyebrow}</p>
           <h2 className={styles["contact__title"]} id="contact-title">
             {contactPage.title}
           </h2>
