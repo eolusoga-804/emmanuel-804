@@ -86,7 +86,6 @@ export type PortfolioContent = {
     title: string;
     body: string;
   }[];
-
   certificates: string[];
   languages: string[];
   skillsMarquees: [SkillGroup, SkillGroup, SkillGroup];
@@ -125,6 +124,12 @@ export type PortfolioContent = {
     };
     openGraphLocale: string;
     twitterCreator: string;
+  };
+  // Store the social card's editable copy alongside the rest of the portfolio content.
+  socialPreview: {
+    eyebrow: string;
+    specialties: string;
+    highlights: string[];
   };
   contactOutro: {
     eyebrow: string;

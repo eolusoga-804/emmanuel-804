@@ -427,6 +427,17 @@ export const portfolioContent = {
     twitterCreator: "@eolusoga2",
   },
 
+  // Keep the social card's visible copy editable in the shared portfolio config.
+  socialPreview: {
+    eyebrow: "PORTFOLIO",
+    specialties: "React.js · UI/UX design · Graphic design",
+    highlights: [
+      "Responsive interfaces",
+      "User-focused design",
+      "Visual communication",
+    ],
+  },
+
   contactOutro: {
     eyebrow: "A little spark",
     title: "Got a good idea?",

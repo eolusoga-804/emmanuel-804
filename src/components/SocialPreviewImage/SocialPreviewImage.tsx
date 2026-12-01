@@ -1,7 +1,8 @@
 import { portfolioContent } from "@/content/portfolio";
 
 export default function SocialPreviewImage() {
-  const { identity } = portfolioContent;
+  const { identity, seo, socialPreview } = portfolioContent;
+  const websiteHost = new URL(seo.canonicalUrl).host;
 
   return (
     <div
@@ -73,7 +74,7 @@ export default function SocialPreviewImage() {
               background: "#24b9e8",
             }}
           />
-          PORTFOLIO · LAGOS, NIGERIA
+          {socialPreview.eyebrow} · {identity.location.toUpperCase()}
         </div>
 
         <div
@@ -117,7 +118,7 @@ export default function SocialPreviewImage() {
                 fontSize: "23px",
               }}
             >
-              React.js · UI/UX design · Graphic design
+              {socialPreview.specialties}
             </div>
           </div>
 
@@ -133,11 +134,7 @@ export default function SocialPreviewImage() {
               background: "rgba(255, 255, 255, 0.08)",
             }}
           >
-            {[
-              "Responsive interfaces",
-              "User-focused design",
-              "Visual communication",
-            ].map((item, index) => (
+            {socialPreview.highlights.map((item, index) => (
               <div
                 key={item}
                 style={{
@@ -155,7 +152,7 @@ export default function SocialPreviewImage() {
                     fontWeight: 700,
                   }}
                 >
-                  0{index + 1}
+                  {String(index + 1).padStart(2, "0")}
                 </span>
                 {item}
               </div>
@@ -174,7 +171,7 @@ export default function SocialPreviewImage() {
           }}
         >
           <span>{identity.fullName}</span>
-          <span>emmanuel-804.netlify.app</span>
+          <span>{websiteHost}</span>
         </div>
       </div>
     </div>
