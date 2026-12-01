@@ -41,23 +41,24 @@ export default function Hero() {
     if (prefersReducedMotion) return;
 
     const currentTitle = titles[titleIndex];
-
-    if (isDeleting && visibleCharacters === 0) {
-      setIsDeleting(false);
-      setTitleIndex((currentIndex) => (currentIndex + 1) % titles.length);
-      return;
-    }
-
     const isTitleComplete = visibleCharacters === currentTitle.length;
     const { typingDelays } = portfolioContent.hero;
-    const delay = isDeleting
-      ? typingDelays.deleteCharacterMs
-      : isTitleComplete
-        ? typingDelays.completedTitleMs
-        : typingDelays.typeCharacterMs;
+
+    // Pause briefly after deleting a title before moving to the next one.
+    const delay =
+      isDeleting && visibleCharacters === 0
+        ? typingDelays.typeCharacterMs
+        : isDeleting
+          ? typingDelays.deleteCharacterMs
+          : isTitleComplete
+            ? typingDelays.completedTitleMs
+            : typingDelays.typeCharacterMs;
 
     const timeoutId = window.setTimeout(() => {
-      if (isTitleComplete && !isDeleting) {
+      if (isDeleting && visibleCharacters === 0) {
+        setIsDeleting(false);
+        setTitleIndex((currentIndex) => (currentIndex + 1) % titles.length);
+      } else if (isTitleComplete && !isDeleting) {
         setIsDeleting(true);
       } else {
         setVisibleCharacters((count) => count + (isDeleting ? -1 : 1));
