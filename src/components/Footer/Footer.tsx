@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
 import {
@@ -23,8 +23,27 @@ const socialIcons: Record<string, IconDefinition> = {
   GitHub: faGithub,
 };
 
+// Subscribe to no events because the calendar year changes only on a page load.
+function subscribeToYear() {
+  return () => {};
+}
+
+// Read the current year in the browser after hydration.
+function getYearSnapshot() {
+  return new Date().getFullYear();
+}
+
+// Render no year on the server to avoid a server/client date mismatch.
+function getServerYearSnapshot() {
+  return null;
+}
+
 export default function Footer() {
-  const [year, setYear] = useState<number | null>(null);
+  const year = useSyncExternalStore(
+    subscribeToYear,
+    getYearSnapshot,
+    getServerYearSnapshot,
+  );
 
   const { contact, footer } = portfolioContent;
   const phoneHref = contact.phone.replace(/[^\d+]/g, "");
@@ -32,10 +51,6 @@ export default function Footer() {
   const whatsappHref = `${contact.whatsappUrl}?text=${encodeURIComponent(
     footer.whatsappMessage,
   )}`;
-
-  useEffect(() => {
-    setYear(new Date().getFullYear());
-  }, []);
 
   return (
     <footer className={styles.footer}>
@@ -56,7 +71,10 @@ export default function Footer() {
         </div>
 
         <div className={styles["footer__details"]}>
-          <nav className={styles["footer__contact-icons"]} aria-label="Contact">
+          <nav
+            className={styles["footer__contact-icons"]}
+            aria-label={footer.contactLabel}
+          >
             <a
               className={styles["footer__icon-link"]}
               href={`mailto:${contact.email}`}
@@ -115,7 +133,7 @@ export default function Footer() {
 
           <nav
             className={styles["footer__socials"]}
-            aria-label="Social profiles"
+            aria-label={footer.socialsLabel}
           >
             {contact.links.map((link) => {
               if (!link.href) return null;
@@ -143,7 +161,7 @@ export default function Footer() {
         <div
           className={styles["footer__legal"]}
           role="group"
-          aria-label="Legal information"
+          aria-label={footer.legalLabel}
         >
           <span>{footer.termsLabel}</span>
           <span>{footer.privacyLabel}</span>

@@ -1,29 +1,46 @@
 "use client";
 
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { portfolioContent } from "@/content/portfolio";
 import styles from "./Hero.module.css";
 
+const motionPreferenceQuery = "(prefers-reduced-motion: reduce)";
+
+// Subscribe to changes in the visitor's reduced-motion setting.
+function subscribeToMotionPreference(onChange: () => void) {
+  const mediaQuery = window.matchMedia(motionPreferenceQuery);
+  mediaQuery.addEventListener("change", onChange);
+
+  return () => mediaQuery.removeEventListener("change", onChange);
+}
+
+// Read the browser's reduced-motion setting after hydration.
+function getMotionPreferenceSnapshot() {
+  return window.matchMedia(motionPreferenceQuery).matches;
+}
+
+// Use the animated version for the server snapshot to keep hydration consistent.
+function getServerMotionPreferenceSnapshot() {
+  return false;
+}
+
 export default function Hero() {
   const titles = portfolioContent.identity.titles;
+  const prefersReducedMotion = useSyncExternalStore(
+    subscribeToMotionPreference,
+    getMotionPreferenceSnapshot,
+    getServerMotionPreferenceSnapshot,
+  );
   const [titleIndex, setTitleIndex] = useState(0);
   const [visibleCharacters, setVisibleCharacters] = useState(titles[0].length);
   const [isDeleting, setIsDeleting] = useState(false);
   const resumeDialogRef = useRef<HTMLDialogElement>(null);
 
-  // Cycle through the supplied titles; keep a static title for reduced-motion users.
+  // Animate the title only when the visitor allows motion.
   useEffect(() => {
-    const currentTitle = titles[titleIndex];
-    const motionPreference = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    );
+    if (prefersReducedMotion) return;
 
-    if (motionPreference.matches) {
-      setTitleIndex(0);
-      setVisibleCharacters(titles[0].length);
-      setIsDeleting(false);
-      return;
-    }
+    const currentTitle = titles[titleIndex];
 
     if (isDeleting && visibleCharacters === 0) {
       setIsDeleting(false);
@@ -48,9 +65,12 @@ export default function Hero() {
     }, delay);
 
     return () => window.clearTimeout(timeoutId);
-  }, [isDeleting, titleIndex, titles, visibleCharacters]);
+  }, [isDeleting, prefersReducedMotion, titleIndex, titles, visibleCharacters]);
 
-  const visibleTitle = titles[titleIndex].slice(0, visibleCharacters);
+  // Keep a complete, steady title for reduced-motion visitors.
+  const visibleTitle = prefersReducedMotion
+    ? titles[0]
+    : titles[titleIndex].slice(0, visibleCharacters);
 
   return (
     <section
@@ -69,18 +89,20 @@ export default function Hero() {
         </p>
 
         <h1 className={styles["hero__title"]} id="hero-title">
-          {portfolioContent.hero.roleLead} {portfolioContent.identity.fullName}
+          {portfolioContent.identity.fullName}
         </h1>
 
         <p className={styles["hero__role"]}>
           <span className={styles["hero__role-label"]}>
-            {portfolioContent.hero.roleLead}{" "}
+            {portfolioContent.hero.roleLead}
           </span>
           <span aria-label={portfolioContent.identity.primaryTitle}>
             <span aria-hidden="true">{visibleTitle}</span>
-            <span className={styles["hero__caret"]} aria-hidden="true">
-              |
-            </span>
+            {!prefersReducedMotion && (
+              <span className={styles["hero__caret"]} aria-hidden="true">
+                |
+              </span>
+            )}
           </span>
         </p>
 
@@ -154,7 +176,7 @@ export default function Hero() {
 
           <iframe
             className={styles["hero__cv-frame"]}
-            title={`{portfolioContent.hero.cvFrameTitlePrefix} ${portfolioContent.identity.fullName}`}
+            title={`${portfolioContent.hero.cvFrameTitlePrefix} ${portfolioContent.identity.fullName}`}
             src={portfolioContent.resumePath}
           />
         </dialog>

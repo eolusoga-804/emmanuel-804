@@ -143,7 +143,7 @@ export default function Contact() {
               role="status"
               aria-live="polite"
             >
-              {contactPage.form.notice}
+              {formNotice}
             </p>
           </form>
 

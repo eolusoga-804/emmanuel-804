@@ -1,6 +1,11 @@
 "use client";
 
-import { useEffect, useState, type CSSProperties } from "react";
+import {
+  useEffect,
+  useState,
+  useSyncExternalStore,
+  type CSSProperties,
+} from "react";
 import { portfolioContent } from "@/content/portfolio";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faMoon, faSun } from "@fortawesome/free-solid-svg-icons";
@@ -9,24 +14,37 @@ import styles from "./FloatingControls.module.css";
 
 type Theme = "light" | "dark";
 
+const themeChangeEvent = "emmanuel804-theme-change";
+
+// Subscribe to theme changes dispatched when the theme button is used.
+function subscribeToTheme(onChange: () => void) {
+  window.addEventListener(themeChangeEvent, onChange);
+  return () => window.removeEventListener(themeChangeEvent, onChange);
+}
+
+// Read the theme currently applied to the document.
+function getThemeSnapshot(): Theme {
+  return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+}
+
+// Match the server-rendered default theme during hydration.
+function getServerThemeSnapshot(): Theme {
+  return "light";
+}
+
 const whatsappMessage = encodeURIComponent(
   portfolioContent.floatingControls.whatsappMessage,
 );
 
 export default function FloatingControls() {
-  const [theme, setTheme] = useState<Theme>("light");
+  const theme = useSyncExternalStore(
+    subscribeToTheme,
+    getThemeSnapshot,
+    getServerThemeSnapshot,
+  );
   const [scrollProgress, setScrollProgress] = useState(0);
 
-  useEffect(() => {
-    const savedTheme = window.localStorage.getItem(
-      portfolioContent.floatingControls.themeStorageKey,
-    );
-    const initialTheme: Theme = savedTheme === "dark" ? "dark" : "light";
-
-    document.documentElement.dataset.theme = initialTheme;
-    setTheme(initialTheme);
-  }, []);
-
+  // Keep the scroll progress indicator in sync with document scrolling.
   useEffect(() => {
     let frameId = 0;
 
@@ -55,6 +73,7 @@ export default function FloatingControls() {
     };
   }, []);
 
+  // Apply the selected theme and notify other theme controls in this tab.
   const toggleTheme = () => {
     const nextTheme = theme === "light" ? "dark" : "light";
 
@@ -63,9 +82,10 @@ export default function FloatingControls() {
       portfolioContent.floatingControls.themeStorageKey,
       nextTheme,
     );
-    setTheme(nextTheme);
+    window.dispatchEvent(new Event(themeChangeEvent));
   };
 
+  // Respect reduced-motion preferences when returning to the page top.
   const scrollToTop = () => {
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
