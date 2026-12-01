@@ -16,8 +16,9 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: `${portfolioContent.notFoundPage.metadataTitle}`,
-  description: `${portfolioContent.notFoundPage.metadataDescription}`,
+  metadataBase: new URL(portfolioContent.seo.canonicalUrl),
+  title: portfolioContent.notFoundPage.metadataTitle,
+  description: portfolioContent.notFoundPage.metadataDescription,
 };
 
 export default function GlobalNotFound() {
