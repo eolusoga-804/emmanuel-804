@@ -1,7 +1,7 @@
+/* Let the Hero height follow its content, with room around the navigation and copy. */
 .hero {
   display: grid;
-  min-height: calc(100svh - 4rem);
-  align-content: center;
+  align-content: start;
   justify-items: center;
   padding: 7.5rem 1.25rem 5rem;
 }
@@ -73,13 +73,21 @@
   line-height: 1.75;
 }
 
+/* Group the Hero actions on a solid surface that adapts to the active theme. */
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   align-items: flex-start;
   gap: 0.8rem;
-  margin-top: 1.8rem;
+  width: fit-content;
+  max-width: 100%;
+  margin: 1.8rem auto 0;
+  padding: 0.8rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 1.25rem;
+  background: var(--surface-raised);
+  box-shadow: var(--glass-shadow);
 }
 
 .hero__button--primary,
