@@ -11,8 +11,8 @@ export type Service = {
 export type Project = {
   title: string;
   summary: string;
-  // Set this flag to control whether the project appears in featured areas.
-  featured: boolean;
+  // Set this to true to show the project in featured sections; omit it otherwise.
+  featured?: boolean;
   verificationNeeded: boolean;
   technologies: string[];
   caseStudyUrl: string | null;
