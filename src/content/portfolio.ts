@@ -68,21 +68,25 @@ export const portfolioContent = {
   resumePath: "/files/emmanuel-olusoga-akinola-resume.pdf",
 
   aboutSlides: [
+    // Describe Emmanuel's combined frontend, design, and visual communication practice.
     {
       title: "Professional Summary",
-      body: "A multidisciplinary professional working across frontend development, React, UI/UX design, and graphic design.",
+      body: "I am a frontend developer and visual designer with a multidisciplinary background in software engineering, responsive web development, UI/UX, branding, and graphic design. I build interfaces with HTML, CSS, JavaScript, React, and related tools, bringing careful attention to accessibility, usability, and responsive behavior. My design practice considers typography, spacing, hierarchy, composition, color, and consistency. I also draw on analytical thinking from Industrial Mathematics to approach interface problems methodically, from understanding a user's needs to refining the details of the finished experience.",
     },
+    // State the professional direction and the kind of work Emmanuel aims to contribute.
     {
       title: "Career Objective",
-      body: "Build responsive, accessible, and visually refined digital experiences by combining frontend development with design skills.",
+      body: "My objective is to build a progressive career in frontend and React development while continuing to apply my UI/UX and graphic design skills. I want to contribute to teams that create responsive, accessible, and maintainable digital products, and to take on work that connects thoughtful design with reliable implementation. As I grow, I aim to deepen my technical expertise, learn from collaborative projects, and deliver interfaces that are clear, useful, and visually considered across devices.",
     },
+    // Separate the present mission from the longer-term professional vision.
     {
       title: "Mission and Vision",
-      body: "Create user-focused digital experiences and grow into a trusted software and design professional.",
+      body: "My mission is to create modern, accessible, user-focused digital experiences that help people understand information, complete tasks, and connect with the services they need. I bring development and design together so that an interface is both practical and coherent. My vision is to grow into a trusted software and design professional, contribute to meaningful products, and keep improving through practice, feedback, and collaboration. I want each project to reflect care for its users as well as the goals of the people who build it.",
     },
+    // Connect the documented education and practical design experience without adding unsupported claims.
     {
       title: "Background",
-      body: "Combines Industrial Mathematics, software engineering education, and practical graphic design experience.",
+      body: "My background combines a B.Sc. in Industrial Mathematics, an Advanced Diploma in Software Engineering from Aptech Computer Education, and practical graphic design experience. Mathematics strengthened my analytical approach to solving problems, while software engineering education gave me a foundation for building digital products. Graphic design experience developed my attention to visual communication, composition, and brand consistency. Together, these areas inform how I work: I consider the structure behind an interface, the way it looks, and how clearly it supports the person using it.",
     },
   ],
 
