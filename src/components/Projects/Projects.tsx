@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import {
   faArrowDownZA,
@@ -29,6 +30,14 @@ type ProjectsProps = {
 };
 
 type SortDirection = "ascending" | "descending";
+
+// Derive a stable hue from a project title so each card keeps its own color.
+function getProjectHue(title: string): number {
+  return Array.from(title).reduce(
+    (hue, character) => (hue * 31 + character.charCodeAt(0)) % 360,
+    0,
+  );
+}
 
 // Match common project technologies with recognizable Font Awesome symbols.
 const technologyIcons: Record<string, IconDefinition> = {
@@ -90,7 +99,11 @@ export default function Projects({ view }: ProjectsProps) {
 
   // Render a project card consistently in the featured row and full catalog.
   const renderProjectCard = (project: Project) => (
-    <article className={styles["projects__card"]} key={project.title}>
+    <article
+      className={styles["projects__card"]}
+      key={project.title}
+      style={{ "--project-hue": getProjectHue(project.title) } as CSSProperties}
+    >
       {/* Keep the current placeholder preview until project imagery is added. */}
       <div className={styles["projects__mockup"]} aria-hidden="true">
         <div className={styles["projects__browser-bar"]}>
