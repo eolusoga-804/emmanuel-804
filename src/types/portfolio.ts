@@ -184,6 +184,23 @@ export type PortfolioContent = {
       messageLabel: string;
       submitLabel: string;
       notice: string;
+      // Define custom messages for validation of each contact form field.
+      validation: {
+        nameRequired: string;
+        emailRequired: string;
+        emailInvalid: string;
+        serviceRequired: string;
+        messageRequired: string;
+        messageTooShort: string;
+        messageMinimumLength: number;
+      };
+      // Define accessible titles and controls for the custom form alert.
+      popup: {
+        errorTitle: string;
+        errorMessage: string;
+        successTitle: string;
+        dismissLabel: string;
+      };
     };
     details: {
       ariaLabel: string;

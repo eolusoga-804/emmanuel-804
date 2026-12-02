@@ -699,6 +699,23 @@ export const portfolioContent = {
       submitLabel: "Prepare email draft",
       notice:
         "Your email app should open with a draft. Send it there to complete your message.",
+      // Keep field-level validation copy and minimum message length editable.
+      validation: {
+        nameRequired: "Enter your name.",
+        emailRequired: "Enter your email address.",
+        emailInvalid: "Enter a valid email address.",
+        serviceRequired: "Select the service you are interested in.",
+        messageRequired: "Tell me a little about your project.",
+        messageTooShort: "Please provide at least 10 characters.",
+        messageMinimumLength: 10,
+      },
+      // Provide clear feedback in the custom validation and success alert.
+      popup: {
+        errorTitle: "Please check your project details.",
+        errorMessage: "Correct the highlighted fields before continuing.",
+        successTitle: "Your project email is ready.",
+        dismissLabel: "Dismiss message",
+      },
     },
     details: {
       ariaLabel: "Other contact details",

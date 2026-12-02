@@ -125,6 +125,20 @@
   line-height: 1.5;
 }
 
+/* Identify the field that needs attention without relying on browser popups. */
+.contact__field-error {
+  margin: 0;
+  color: var(--color-secondary);
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+
+.contact__input[aria-invalid="true"],
+.contact__textarea[aria-invalid="true"] {
+  border-color: var(--color-secondary);
+  box-shadow: 0 0 0 2px var(--ambient-glow);
+}
+
 .contact__details {
   display: grid;
   gap: 0.8rem;
@@ -192,10 +206,84 @@
   }
 }
 
+/* Position custom validation feedback as a readable, dismissible toast. */
+.contact__alert {
+  position: fixed;
+  z-index: 60;
+  right: 1rem;
+  bottom: 1rem;
+  display: flex;
+  width: min(26rem, calc(100vw - 2rem));
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 1rem;
+  background: var(--surface-raised);
+  color: var(--text-primary);
+  box-shadow: var(--glass-shadow);
+  animation: contact-alert-enter 260ms ease-out both;
+}
+
+/* Tint invalid feedback with the active theme's secondary color. */
+.contact__alert--error {
+  border-color: var(--color-secondary);
+}
+
+/* Keep successful email-draft feedback visually distinct. */
+.contact__alert--success {
+  border-color: var(--color-success);
+}
+
+/* Style the alert heading and explanation with compact spacing. */
+.contact__alert-title {
+  margin: 0;
+  font-size: 0.98rem;
+}
+
+.contact__alert-message {
+  margin: 0.35rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+/* Provide a clear control for dismissing the feedback. */
+.contact__alert-close {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid var(--border-subtle);
+  border-radius: 50%;
+  background: var(--surface-background);
+  color: var(--text-primary);
+  cursor: pointer;
+  font-size: 1.2rem;
+}
+
+/* Move new feedback in gently without obscuring the form. */
+@keyframes contact-alert-enter {
+  from {
+    opacity: 0;
+    transform: translateY(0.6rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Respect reduced-motion preferences for contact controls and feedback. */
 @media (prefers-reduced-motion: reduce) {
   .contact__submit,
   .contact__link,
-  .contact__social-link {
+  .contact__social-link,
+  .contact__alert {
+    animation: none;
     transition: none;
   }
 
