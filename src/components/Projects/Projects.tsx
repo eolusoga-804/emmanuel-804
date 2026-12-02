@@ -53,7 +53,8 @@ export default function Projects() {
               </p>
 
               <div className={styles["projects__badges"]}>
-                {project.favorite && (
+                {/* Show the badge when this project is selected for featured areas. */}
+                {project.featured && (
                   <span className={styles["projects__badge"]}>
                     {portfolioContent.projectsSection.featuredLabel}
                   </span>

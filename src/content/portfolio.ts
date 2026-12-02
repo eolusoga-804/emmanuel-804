@@ -185,35 +185,223 @@ export const portfolioContent = {
   ],
 
   projects: [
+    // Feature Task 2 from the internship collection as Tasks Manager.
     {
-      title: "VS4 Autos",
-      summary: "Mobile mechanic service based in the UK.",
-      favorite: true,
-      verificationNeeded: true,
-      technologies: [],
+      title: "Tasks Manager",
+      summary:
+        "An installable task manager for creating, organizing, reordering, and tracking tasks with categories, due dates, search, filtering, and sorting.",
+      featured: true,
+      verificationNeeded: false,
+      technologies: [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Vite",
+        "Local Storage",
+        "Service Workers",
+      ],
       caseStudyUrl: null,
-      liveUrl: null,
-      githubUrl: null,
+      liveUrl: "https://task-2-xi-red.vercel.app/",
+      githubUrl: "https://github.com/eolusoga-804/task-2",
     },
-    {
-      title: "SecureFlow Hosting",
-      summary: "Web hosting company website concept.",
-      favorite: false,
-      verificationNeeded: true,
-      technologies: [],
-      caseStudyUrl: null,
-      liveUrl: null,
-      githubUrl: null,
-    },
+    // Feature Task 3 from the internship collection as MyForecast.
     {
       title: "MyForecast",
-      summary: "Weather and information interface concept.",
-      favorite: false,
-      verificationNeeded: true,
-      technologies: [],
+      summary:
+        "A responsive weather dashboard with current conditions, forecasts, climate details, location-related articles, and an installable PWA experience.",
+      featured: true,
+      verificationNeeded: false,
+      technologies: [
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Vite",
+        "REST APIs",
+        "PWA",
+      ],
+      caseStudyUrl: null,
+      liveUrl: "https://task-3-nine-phi.vercel.app/",
+      githubUrl: "https://github.com/eolusoga-804/task-3",
+    },
+    // Feature Task 4 from the internship collection as the online storefront.
+    {
+      title: "Emmanuel#804 Online Store",
+      summary:
+        "A responsive storefront with product search and filtering, persistent cart management, and a simulated checkout flow.",
+      featured: true,
+      verificationNeeded: false,
+      technologies: [
+        "React",
+        "JavaScript",
+        "CSS",
+        "Vite",
+        "FakeStoreAPI",
+        "Local Storage",
+      ],
+      caseStudyUrl: null,
+      liveUrl: "https://task-4-zeta-seven.vercel.app/",
+      githubUrl: "https://github.com/eolusoga-804/task-4",
+    },
+    // Include the React single-page VS4 Autos project from its repository.
+    {
+      title: "VS4 Autos React Prototype",
+      summary:
+        "A React website with dedicated home, about, services, contact, and not-found pages.",
+      featured: false,
+      verificationNeeded: false,
+      technologies: [
+        "React",
+        "JavaScript",
+        "Vite",
+        "React Router",
+        "Font Awesome",
+      ],
       caseStudyUrl: null,
       liveUrl: null,
-      githubUrl: null,
+      githubUrl: "https://github.com/eolusoga-804/vs4autos",
+    },
+    // Describe SecureFlow as the fictional cybersecurity demo stated in its README.
+    {
+      title: "SecureFlow Hosting",
+      summary:
+        "A fictional cybersecurity website concept demonstrating responsive layouts, interface interactions, accessibility, and search metadata.",
+      featured: false,
+      verificationNeeded: false,
+      technologies: ["HTML", "CSS", "JavaScript", "SEO", "Open Graph"],
+      caseStudyUrl: null,
+      liveUrl: "https://secureflow-hosting-dev.netlify.app/",
+      githubUrl: "https://github.com/eolusoga-804/secureflow-hosting",
+    },
+    // Add the digital services business website concept.
+    {
+      title: "Aurevia Digital",
+      summary:
+        "A responsive website concept for a digital services brand, built around service information and client-facing presentation.",
+      featured: false,
+      verificationNeeded: false,
+      technologies: ["HTML", "CSS", "JavaScript", "Responsive Design"],
+      caseStudyUrl: null,
+      liveUrl: "https://aurevia-digital.netlify.app/",
+      githubUrl: "https://github.com/eolusoga-804/aurevia-digital",
+    },
+    // Include the print-ready resume website.
+    {
+      title: "Emmanuel Resume Website",
+      summary:
+        "A responsive, print-ready resume website with a structured two-column layout and a browser print-to-PDF control.",
+      featured: false,
+      verificationNeeded: false,
+      technologies: ["HTML", "CSS", "TypeScript", "Vite"],
+      caseStudyUrl: null,
+      liveUrl: "https://myresume-emmanuelolusoga.netlify.app/",
+      githubUrl: "https://github.com/eolusoga-804/myResume",
+    },
+    // Distinguish the standalone vanilla JavaScript weather app from Task 3 MyForecast.
+    {
+      title: "MyForecast Vanilla Weather App",
+      summary:
+        "A lightweight weather application built with native web technologies and WeatherAPI, including current conditions and forecast information.",
+      featured: false,
+      verificationNeeded: false,
+      technologies: ["HTML", "CSS", "JavaScript", "WeatherAPI"],
+      caseStudyUrl: null,
+      liveUrl: null,
+      githubUrl: "https://github.com/eolusoga-804/myforecast",
+    },
+    // Include the profile-card site as a standalone personal branding project.
+    {
+      title: "Developer Profile Card",
+      summary:
+        "A personal profile website presenting Emmanuel's frontend, React, UI/UX, and graphic design background.",
+      featured: false,
+      verificationNeeded: false,
+      technologies: ["HTML", "CSS", "JavaScript"],
+      caseStudyUrl: null,
+      liveUrl: null,
+      githubUrl: "https://github.com/eolusoga-804/profile-card",
+    },
+    // Describe the apartment project from its page title and metadata.
+    {
+      title: "GL Apartments",
+      summary:
+        "A website for a three-bedroom shortlet apartment in Obanikoro, Lagos, with information about its amenities and accommodation.",
+      featured: false,
+      verificationNeeded: false,
+      technologies: ["HTML", "CSS", "JavaScript"],
+      caseStudyUrl: null,
+      liveUrl: null,
+      githubUrl: "https://github.com/eolusoga-804/gl-apartments",
+    },
+    // Add the separate TypeScript VS4 Autos mobile mechanic website.
+    {
+      title: "VS4 Autos Mobile Mechanic Website",
+      summary:
+        "A responsive mobile mechanic website describing servicing, repairs, brakes, and diagnostics across High Peak and Greater Manchester.",
+      featured: false,
+      verificationNeeded: false,
+      technologies: [
+        "React",
+        "TypeScript",
+        "Vite",
+        "Tailwind CSS",
+        "Leaflet",
+        "AOS",
+      ],
+      caseStudyUrl: null,
+      liveUrl: null,
+      githubUrl: "https://github.com/eolusoga-804/VS4-Autos",
+    },
+    // Represent the internship repository as the collection that contains Tasks 2–4.
+    {
+      title: "Datheon Internship Project Collection",
+      summary:
+        "A three-project collection demonstrating frontend development, local browser storage, API integration, and application deployment.",
+      featured: false,
+      verificationNeeded: false,
+      technologies: [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "React",
+        "TypeScript",
+        "Vite",
+        "REST APIs",
+      ],
+      caseStudyUrl: null,
+      liveUrl: null,
+      githubUrl:
+        "https://github.com/eolusoga-804/Datheon_Full_Stack_Web_Development_Internship",
+    },
+    // Include the profile repository as a GitHub Markdown branding project.
+    {
+      title: "GitHub Profile README",
+      summary:
+        "A GitHub profile presentation featuring a developer introduction, technology badges, and selected project links.",
+      featured: false,
+      verificationNeeded: false,
+      technologies: ["GitHub", "Markdown"],
+      caseStudyUrl: null,
+      liveUrl: "https://github.com/eolusoga-804",
+      githubUrl: "https://github.com/eolusoga-804/README.md",
+    },
+    // List the current portfolio as a project with its deployed site and source.
+    {
+      title: "Emmanuel#804 Portfolio",
+      summary:
+        "A responsive portfolio presenting Emmanuel's background, services, projects, career journey, and contact options.",
+      featured: false,
+      verificationNeeded: false,
+      technologies: [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "CSS Modules",
+        "Font Awesome",
+        "AOS",
+      ],
+      caseStudyUrl: null,
+      liveUrl: "https://emmanuel-804.netlify.app/",
+      githubUrl: "https://github.com/eolusoga-804/emmanuel-804",
     },
   ],
 
