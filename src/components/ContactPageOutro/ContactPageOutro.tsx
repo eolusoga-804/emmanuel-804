@@ -1,3 +1,9 @@
+import {
+  faArrowTrendUp,
+  faShapes,
+  faStar,
+} from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { portfolioContent } from "@/content/portfolio";
 import styles from "./ContactPageOutro.module.css";
 
@@ -12,10 +18,33 @@ export default function ContactPageOutro() {
       aria-labelledby="contact-outro-title"
     >
       <div className={styles["outro__panel"]}>
+        {/* Preserve the existing top-right animated spark. */}
         <span className={styles["outro__spark"]} aria-hidden="true">
           ✳
         </span>
 
+        {/* Add the requested top-left ornament. */}
+        <FontAwesomeIcon
+          className={`${styles["outro__ornament"]} ${styles["outro__ornament--top-left"]}`}
+          icon={faStar}
+          aria-hidden="true"
+        />
+
+        {/* Add the requested bottom-left ornament. */}
+        <FontAwesomeIcon
+          className={`${styles["outro__ornament"]} ${styles["outro__ornament--bottom-left"]}`}
+          icon={faShapes}
+          aria-hidden="true"
+        />
+
+        {/* Add the requested bottom-right ornament. */}
+        <FontAwesomeIcon
+          className={`${styles["outro__ornament"]} ${styles["outro__ornament--bottom-right"]}`}
+          icon={faArrowTrendUp}
+          aria-hidden="true"
+        />
+
+        {/* Keep the contact outro copy above its background ornaments. */}
         <header
           className={styles["outro__header"]}
           data-aos="zoom-in"
@@ -28,6 +57,7 @@ export default function ContactPageOutro() {
           <p className={styles["outro__message"]}>{contactOutro.message}</p>
         </header>
 
+        {/* Keep the existing email action above the decorative layer. */}
         <a
           className={styles["outro__link"]}
           href={`mailto:${contact.email}?subject=${subject}`}

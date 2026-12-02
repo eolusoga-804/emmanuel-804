@@ -29,6 +29,77 @@
   animation: outro-spark 2.5s ease-in-out infinite alternate;
 }
 
+/* Place the additional ornaments behind the panel text and action. */
+.outro__ornament {
+  position: absolute;
+  z-index: 0;
+  width: 1.6rem;
+  height: 1.6rem;
+  color: var(--color-accent);
+  opacity: 0.7;
+  pointer-events: none;
+  filter: drop-shadow(0 0 0.65rem var(--ambient-glow));
+}
+
+/* Animate the top-left star with a small rotation and scale change. */
+.outro__ornament--top-left {
+  top: 1.5rem;
+  left: clamp(1rem, 5vw, 3rem);
+  animation: outro-star-drift 6.4s ease-in-out infinite;
+}
+
+/* Let the bottom-left shapes float upward and settle. */
+.outro__ornament--bottom-left {
+  bottom: 1.5rem;
+  left: clamp(1.5rem, 7vw, 4rem);
+  color: var(--orb-color-2);
+  animation: outro-shape-float 7.2s ease-in-out infinite;
+}
+
+/* Give the bottom-right trend icon its own gentle pulse. */
+.outro__ornament--bottom-right {
+  right: clamp(1.5rem, 7vw, 4rem);
+  bottom: 1.5rem;
+  color: var(--orb-color-5);
+  animation: outro-trend-pulse 5.6s ease-in-out infinite;
+}
+
+/* Slowly rotate and scale the top-left star. */
+@keyframes outro-star-drift {
+  0%,
+  100% {
+    transform: rotate(-12deg) scale(0.92);
+  }
+
+  50% {
+    transform: rotate(18deg) scale(1.08);
+  }
+}
+
+/* Float the bottom-left ornament through a short vertical path. */
+@keyframes outro-shape-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+
+  50% {
+    transform: translateY(-0.55rem) rotate(14deg);
+  }
+}
+
+/* Pulse and tilt the bottom-right trend ornament. */
+@keyframes outro-trend-pulse {
+  0%,
+  100% {
+    transform: scale(0.9) rotate(-8deg);
+  }
+
+  50% {
+    transform: scale(1.12) rotate(8deg);
+  }
+}
+
 .outro__header {
   position: relative;
   z-index: 1;
@@ -102,8 +173,10 @@
   }
 }
 
+/* Disable decorative motion and hover movement when reduced motion is preferred. */
 @media (prefers-reduced-motion: reduce) {
-  .outro__spark {
+  .outro__spark,
+  .outro__ornament {
     animation: none;
   }
 
