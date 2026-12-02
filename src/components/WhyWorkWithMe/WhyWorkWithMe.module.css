@@ -1,29 +1,36 @@
+/* Separate the section from adjacent content with a solid theme-aware surface. */
 .why-work {
   width: 100%;
   padding: clamp(4rem, 8vw, 6rem) clamp(1.25rem, 4vw, 2rem);
+  border-block: 1px solid var(--border-subtle);
+  background: var(--surface-background);
   scroll-margin-top: 5.5rem;
 }
 
+/* Keep the content aligned with the site's shared maximum width. */
 .why-work__content {
   width: min(100%, 74rem);
   margin-inline: auto;
 }
 
+/* Center the section introduction above the strengths grid. */
 .why-work__header {
   max-width: 42rem;
   margin: 0 auto clamp(2rem, 5vw, 3rem);
   text-align: center;
 }
 
+/* Distinguish the short section label from its main heading. */
 .why-work__eyebrow {
   margin: 0 0 0.5rem;
   color: var(--color-secondary);
-  font-size: 0.82rem;
+  font-size: 1.1rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
+/* Scale the heading fluidly across screen sizes. */
 .why-work__title {
   margin: 0;
   color: var(--text-primary);
@@ -31,153 +38,186 @@
   line-height: 1.15;
 }
 
+/* Keep the introductory paragraph readable and centered. */
 .why-work__intro {
   margin: 0.8rem 0 0;
   color: var(--text-muted);
   line-height: 1.65;
 }
 
+/* Arrange strength cards in three columns on wide screens. */
 .why-work__grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
 }
 
+/* Give each strength a solid card with its own theme-aware accent. */
 .why-work__card {
   min-width: 0;
-  align-self: start;
-  perspective: 1000px;
-}
-
-.why-work__flip-inner {
-  display: grid;
-  min-height: 15rem;
-  transform-style: preserve-3d;
-  transition: transform 520ms cubic-bezier(0.2, 0.75, 0.25, 1);
-}
-
-.why-work__card[open] .why-work__flip-inner {
-  transform: rotateY(180deg);
-}
-
-.why-work__face {
-  display: flex;
-  min-height: 15rem;
-  grid-area: 1 / 1;
-  flex-direction: column;
-  justify-content: center;
-  padding: clamp(1.2rem, 3vw, 1.7rem);
   overflow: hidden;
   border: 1px solid var(--border-subtle);
-  border-radius: 1.1rem;
+  border-radius: 1.15rem;
   background:
     radial-gradient(circle at 100% 0%, var(--ambient-glow), transparent 52%),
-    var(--surface-background);
+    var(--surface-raised);
   box-shadow: var(--glass-shadow);
-  backdrop-filter: blur(16px);
-  backface-visibility: hidden;
 }
 
-.why-work__front {
+/* Color each card edge using the site's theme-aware ambient palette. */
+.why-work__card:nth-child(3n + 1) {
+  border-top-color: var(--orb-color-1);
+}
+
+.why-work__card:nth-child(3n + 2) {
+  border-top-color: var(--orb-color-2);
+}
+
+.why-work__card:nth-child(3n) {
+  border-top-color: var(--orb-color-3);
+}
+
+/* Lay out the clickable title, number, and expand indicator. */
+.why-work__summary {
   display: grid;
+  min-height: 6rem;
   grid-template-columns: auto 1fr auto;
   align-items: center;
-  gap: 0.8rem;
+  gap: 0.9rem;
+  padding: 1.15rem 1.25rem;
   color: var(--text-primary);
   cursor: pointer;
   list-style: none;
 }
 
-.why-work__front::-webkit-details-marker {
+/* Hide the browser's default disclosure marker in WebKit. */
+.why-work__summary::-webkit-details-marker {
   display: none;
 }
 
-.why-work__front::marker {
+/* Hide the browser's default disclosure marker in other engines. */
+.why-work__summary::marker {
   content: "";
 }
 
-.why-work__front:focus-visible {
+/* Keep keyboard focus clear against either theme. */
+.why-work__summary:focus-visible {
   outline: 3px solid var(--focus-color);
   outline-offset: -4px;
 }
 
-.why-work__back {
-  align-items: flex-start;
-  transform: rotateY(180deg);
-}
-
+/* Present a compact sequence number beside each strength. */
 .why-work__number {
   display: grid;
-  width: 2.3rem;
-  height: 2.3rem;
+  width: 2.45rem;
+  height: 2.45rem;
   place-items: center;
   border: 1px solid var(--border-subtle);
   border-radius: 50%;
+  background: var(--surface-background);
   color: var(--color-secondary);
-  font-size: 0.75rem;
+  font-size: 0.78rem;
   font-weight: 700;
 }
 
+/* Keep strength titles prominent without relying on a flip card. */
 .why-work__card-title {
-  font-size: 0.98rem;
+  font-size: 1rem;
   font-weight: 600;
   line-height: 1.4;
 }
 
+/* Animate the plus indicator into a cross when its card is expanded. */
 .why-work__toggle {
   display: grid;
-  width: 1.8rem;
-  height: 1.8rem;
+  width: 2rem;
+  height: 2rem;
   place-items: center;
   border: 1px solid var(--border-subtle);
   border-radius: 50%;
   color: var(--color-secondary);
-  font-size: 1.2rem;
+  font-size: 1.25rem;
   line-height: 1;
-  transition: transform 180ms ease;
+  transition: transform 320ms cubic-bezier(0.2, 0.75, 0.25, 1);
 }
 
 .why-work__card[open] .why-work__toggle {
   transform: rotate(45deg);
 }
 
-.why-work__back-title {
-  color: var(--color-secondary);
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+/* Collapse the description track on mobile until its card is expanded. */
+.why-work__description-shell {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 420ms cubic-bezier(0.2, 0.75, 0.25, 1);
 }
 
+.why-work__card[open] .why-work__description-shell {
+  grid-template-rows: 1fr;
+}
+
+/* Clip description content during the dropdown transition. */
+.why-work__description-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Give expanded descriptions clear spacing and comfortable line height. */
 .why-work__description {
-  margin: 0.8rem 0 0;
+  margin: 0;
+  padding: 0 1.25rem 1.4rem 4.6rem;
   color: var(--text-muted);
-  font-size: 0.92rem;
+  font-size: 0.94rem;
   line-height: 1.7;
 }
 
-@media (max-width: 900px) {
+/* Use two columns on medium screens while keeping all items expanded. */
+@media (min-width: 768px) and (max-width: 1023px) {
   .why-work__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .why-work__summary {
+    cursor: default;
+  }
 }
 
+/* Keep tablet and desktop descriptions visible without accordion motion. */
+@media (min-width: 768px) {
+  .why-work__description-shell,
+  .why-work__card[open] .why-work__description-shell {
+    grid-template-rows: 1fr;
+    transition: none;
+  }
+
+  .why-work__description-inner {
+    overflow: visible;
+  }
+
+  .why-work__toggle {
+    opacity: 0;
+  }
+}
+
+/* Use a single-column grid and tighter copy spacing on narrow phones. */
 @media (max-width: 560px) {
   .why-work__grid {
     grid-template-columns: 1fr;
   }
 
-  .why-work__face {
-    min-height: 12rem;
+  .why-work__summary {
+    min-height: 5.25rem;
+    padding: 1rem;
   }
 
-  .why-work__flip-inner {
-    min-height: 12rem;
+  .why-work__description {
+    padding: 0 1rem 1.2rem 4.2rem;
   }
 }
 
+/* Respect reduced-motion preferences for the dropdown and indicator. */
 @media (prefers-reduced-motion: reduce) {
-  .why-work__flip-inner,
+  .why-work__description-shell,
   .why-work__toggle {
     transition: none;
   }
