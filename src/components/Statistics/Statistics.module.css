@@ -1,6 +1,9 @@
+/* Separate the statistics section with a solid surface in either theme. */
 .statistics {
   width: 100%;
   padding: clamp(4rem, 8vw, 6rem) clamp(1.25rem, 4vw, 2rem);
+  border-block: 1px solid var(--border-subtle);
+  background: var(--surface-background);
   scroll-margin-top: 5.5rem;
 }
 
@@ -39,23 +42,26 @@
   list-style: none;
 }
 
+/* Give every statistic a solid, raised card surface for clear contrast. */
 .statistics__card {
   min-width: 0;
   padding: clamp(1.2rem, 3vw, 1.8rem);
   border: 1px solid var(--border-subtle);
   border-radius: 1.2rem;
-  background:
-    radial-gradient(circle at 100% 0%, var(--ambient-glow), transparent 48%),
-    var(--surface-background);
+  background: var(--surface-raised);
   box-shadow: var(--glass-shadow);
-  backdrop-filter: blur(16px);
 }
 
+/* Center the animated number independently of the card's supporting copy. */
 .statistics__value {
+  display: block;
+  width: fit-content;
+  justify-self: center;
   color: var(--color-secondary);
   font-family: var(--font-poppins), Arial, sans-serif;
   font-size: clamp(2rem, 5vw, 3.5rem);
   line-height: 1;
+  text-align: center;
 }
 
 .statistics__label {
