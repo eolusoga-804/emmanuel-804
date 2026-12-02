@@ -61,6 +61,256 @@
     box-shadow 180ms ease;
 }
 
+/* Place the decorative icons inside each card without intercepting input. */
+.services__artifacts {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Give each service artifact a soft glow while keeping copy readable. */
+.services__artifact {
+  position: absolute;
+  color: var(--orb-color-1);
+  opacity: 0.26;
+  filter: drop-shadow(0 0 0.65rem currentColor);
+}
+
+/* Set distinct sizes and positions for the two icons in each card. */
+.services__artifact--primary {
+  top: 1.4rem;
+  right: 1.5rem;
+  width: 2rem;
+  height: 2rem;
+}
+
+.services__artifact--secondary {
+  right: 3.3rem;
+  bottom: 1.35rem;
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+/* Animate each icon with its own continuous movement pattern. */
+.services__card:nth-child(1) .services__artifact--primary {
+  animation: service-globe-drift 7s ease-in-out infinite;
+}
+
+.services__card:nth-child(1) .services__artifact--secondary {
+  color: var(--color-accent);
+  animation: service-mobile-bob 5.4s ease-in-out infinite;
+}
+
+.services__card:nth-child(2) .services__artifact--primary {
+  color: var(--orb-color-6);
+  animation: service-code-float 6.2s ease-in-out infinite;
+}
+
+.services__card:nth-child(2) .services__artifact--secondary {
+  color: var(--color-secondary);
+  animation: service-laptop-trace 7.8s ease-in-out infinite;
+}
+
+.services__card:nth-child(3) .services__artifact--primary {
+  color: var(--orb-color-2);
+  animation: service-ruler-sway 6.6s ease-in-out infinite;
+}
+
+.services__card:nth-child(3) .services__artifact--secondary {
+  color: var(--orb-color-7);
+  animation: service-compass-turn 8s ease-in-out infinite;
+}
+
+.services__card:nth-child(4) .services__artifact--primary {
+  color: var(--orb-color-4);
+  animation: service-target-pulse 4.8s ease-in-out infinite;
+}
+
+.services__card:nth-child(4) .services__artifact--secondary {
+  color: var(--color-accent);
+  animation: service-trend-rise 6s ease-in-out infinite;
+}
+
+.services__card:nth-child(5) .services__artifact--primary {
+  color: var(--orb-color-5);
+  animation: service-palette-wander 7.2s ease-in-out infinite;
+}
+
+.services__card:nth-child(5) .services__artifact--secondary {
+  color: var(--color-secondary);
+  animation: service-shapes-rotate 9s ease-in-out infinite;
+}
+
+.services__card:nth-child(6) .services__artifact--primary {
+  color: var(--orb-color-3);
+  animation: service-image-tilt 5.8s ease-in-out infinite;
+}
+
+.services__card:nth-child(6) .services__artifact--secondary {
+  color: var(--orb-color-1);
+  animation: service-pen-hover 6.9s ease-in-out infinite;
+}
+
+/* Let card text and numbering remain in front of the animated artwork. */
+.services__number,
+.services__card-title,
+.services__description {
+  position: relative;
+  z-index: 1;
+}
+
+/* Drift the website symbol gently across its ambient glow. */
+@keyframes service-globe-drift {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(-10deg);
+  }
+
+  50% {
+    transform: translate(-0.45rem, 0.5rem) rotate(12deg);
+  }
+}
+
+/* Lift and settle the mobile symbol on a separate rhythm. */
+@keyframes service-mobile-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(8deg);
+  }
+
+  50% {
+    transform: translateY(-0.65rem) rotate(-8deg);
+  }
+}
+
+/* Float the code symbol while slowly changing its angle. */
+@keyframes service-code-float {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0);
+  }
+
+  50% {
+    transform: translate(-0.55rem, 0.35rem) rotate(-12deg);
+  }
+}
+
+/* Move the laptop symbol in a small, measured tracing path. */
+@keyframes service-laptop-trace {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  35% {
+    transform: translate(-0.45rem, -0.25rem) scale(1.08);
+  }
+
+  70% {
+    transform: translate(0.15rem, -0.55rem) scale(0.96);
+  }
+}
+
+/* Rock the design ruler through a restrained diagonal motion. */
+@keyframes service-ruler-sway {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(-18deg);
+  }
+
+  50% {
+    transform: translate(-0.5rem, 0.4rem) rotate(8deg);
+  }
+}
+
+/* Rotate the compass slowly to suggest exploration and direction. */
+@keyframes service-compass-turn {
+  0% {
+    transform: rotate(-18deg) scale(0.96);
+  }
+
+  50% {
+    transform: rotate(18deg) scale(1.08);
+  }
+
+  100% {
+    transform: rotate(-18deg) scale(0.96);
+  }
+}
+
+/* Pulse the target symbol with a subtle scale change. */
+@keyframes service-target-pulse {
+  0%,
+  100% {
+    transform: scale(0.92);
+  }
+
+  50% {
+    transform: scale(1.13);
+  }
+}
+
+/* Raise the growth symbol in a repeating upward arc. */
+@keyframes service-trend-rise {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(-8deg);
+  }
+
+  50% {
+    transform: translate(-0.45rem, -0.7rem) rotate(8deg);
+  }
+}
+
+/* Wander the color palette with a slow side-to-side tilt. */
+@keyframes service-palette-wander {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(-12deg);
+  }
+
+  50% {
+    transform: translate(-0.6rem, 0.25rem) rotate(10deg);
+  }
+}
+
+/* Turn the identity shapes in a distinct, steady loop. */
+@keyframes service-shapes-rotate {
+  from {
+    transform: rotate(0) scale(0.95);
+  }
+
+  to {
+    transform: rotate(360deg) scale(1.05);
+  }
+}
+
+/* Tilt the image symbol as if adjusting a camera frame. */
+@keyframes service-image-tilt {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(8deg);
+  }
+
+  50% {
+    transform: translate(-0.4rem, -0.4rem) rotate(-10deg);
+  }
+}
+
+/* Hover the pen symbol in a compact diagonal loop. */
+@keyframes service-pen-hover {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(-15deg);
+  }
+
+  50% {
+    transform: translate(-0.5rem, -0.65rem) rotate(12deg);
+  }
+}
+
 .services__card:hover {
   transform: translateY(-4px);
   border-color: var(--color-accent);
@@ -207,8 +457,11 @@
   }
 }
 
+/* Keep the cards usable without continuous motion when reduced motion is set. */
 @media (prefers-reduced-motion: reduce) {
-  .services__card {
+  .services__card,
+  .services__artifact {
+    animation: none;
     transition: none;
   }
 

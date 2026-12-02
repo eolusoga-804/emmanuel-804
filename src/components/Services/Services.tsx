@@ -1,5 +1,31 @@
+import {
+  faArrowTrendUp,
+  faBullseye,
+  faCode,
+  faCompass,
+  faGlobe,
+  faImage,
+  faLaptopCode,
+  faMobileScreenButton,
+  faPalette,
+  faPenNib,
+  faPenRuler,
+  faShapes,
+} from "@fortawesome/free-solid-svg-icons";
+import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { portfolioContent } from "@/content/portfolio";
 import styles from "./Services.module.css";
+
+// Pair each service title with two relevant decorative symbols.
+const serviceArtifacts: Record<string, [IconDefinition, IconDefinition]> = {
+  "Responsive Website Development": [faGlobe, faMobileScreenButton],
+  "Frontend Development": [faCode, faLaptopCode],
+  "UI/UX Design": [faPenRuler, faCompass],
+  "Landing Page Design": [faBullseye, faArrowTrendUp],
+  "Brand Identity Design": [faPalette, faShapes],
+  "Graphic Design": [faImage, faPenNib],
+};
 
 export default function Services() {
   return (
@@ -29,6 +55,22 @@ export default function Services() {
         <div className={styles["services__grid"]}>
           {portfolioContent.services.map((service, index) => (
             <article className={styles["services__card"]} key={service.title}>
+              {/* Keep the animated service symbols decorative for screen readers. */}
+              <div className={styles["services__artifacts"]} aria-hidden="true">
+                {serviceArtifacts[service.title].map((icon, iconIndex) => (
+                  <FontAwesomeIcon
+                    key={`${service.title}-artifact-${iconIndex}`}
+                    className={`${styles["services__artifact"]} ${
+                      iconIndex === 0
+                        ? styles["services__artifact--primary"]
+                        : styles["services__artifact--secondary"]
+                    }`}
+                    icon={icon}
+                  />
+                ))}
+              </div>
+
+              {/* Keep the card number above the decorative symbols. */}
               <span className={styles["services__number"]} aria-hidden="true">
                 {String(index + 1).padStart(
                   portfolioContent.servicesSection.numberDigits,
@@ -36,6 +78,7 @@ export default function Services() {
                 )}
               </span>
 
+              {/* Present the service title and supporting description. */}
               <h3 className={styles["services__card-title"]}>
                 {service.title}
               </h3>
