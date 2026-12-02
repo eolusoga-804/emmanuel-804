@@ -780,9 +780,15 @@ export const portfolioContent = {
     sourceCodeLabel: "Source code",
     linksUnavailableLabel: "Project links not provided",
     footerPrompt: "Would you like to see more work?",
-    openShowcaseLabel: "Open project showcase",
     requestPortfolioLabel: "Request the full portfolio",
-    portfolioRequestMessage: "Hi Emmanuel, please share your full portfolio.",
+    // Prepare a professional request for additional case studies and details.
+    portfolioRequestMessage:
+      "Hello Emmanuel, I have reviewed your portfolio and would appreciate a link to your full body of work, including additional case studies, project details, and relevant service or availability information. Thank you.",
+    // Keep the Home and GitHub actions editable with the project copy.
+    openShowcaseLabel: "Open full projects showcase",
+    showcaseHref: "/projects",
+    repositoriesLabel: "Browse all GitHub repositories",
+    repositoriesHref: "https://github.com/eolusoga-804?tab=repositories",
   },
 
   whyWorkSection: {

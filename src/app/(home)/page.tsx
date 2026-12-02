@@ -22,7 +22,8 @@ export default function Home() {
         <About />
         <Skills />
         <Services />
-        <Projects />
+        {/* Render only the featured projects in the Home showcase. */}
+        <Projects view="home" />
         <WhyWorkWithMe />
         <DevelopmentPhilosophy />
         <Workflow />

@@ -2,11 +2,22 @@ import Link from "next/link";
 import { portfolioContent } from "@/content/portfolio";
 import styles from "./Projects.module.css";
 
-const portfolioRequestUrl = `${
-  portfolioContent.contact.whatsappUrl
-}?text=${encodeURIComponent(`${portfolioContent.projectsSection.portfolioRequestMessage}`)}`;
+type ProjectsProps = {
+  view: "home" | "all";
+};
 
-export default function Projects() {
+export default function Projects({ view }: ProjectsProps) {
+  const isHomeView = view === "home";
+  const projects = isHomeView
+    ? portfolioContent.projects.filter((project) => project.featured)
+    : portfolioContent.projects;
+
+  const portfolioRequestUrl = `${
+    portfolioContent.contact.whatsappUrl
+  }?text=${encodeURIComponent(
+    portfolioContent.projectsSection.portfolioRequestMessage,
+  )}`;
+
   return (
     <section
       className={styles.projects}
@@ -15,6 +26,7 @@ export default function Projects() {
       aria-labelledby="projects-title"
     >
       <div className={styles["projects__content"]}>
+        {/* Introduce the relevant project view with the shared heading treatment. */}
         <header
           className={styles["projects__header"]}
           data-aos="zoom-in"
@@ -31,9 +43,11 @@ export default function Projects() {
           </p>
         </header>
 
+        {/* Show featured records on Home and the full catalog on the Projects page. */}
         <div className={styles["projects__grid"]}>
-          {portfolioContent.projects.map((project) => (
+          {projects.map((project) => (
             <article className={styles["projects__card"]} key={project.title}>
+              {/* Keep the current placeholder preview until project imagery is added. */}
               <div className={styles["projects__mockup"]} aria-hidden="true">
                 <div className={styles["projects__browser-bar"]}>
                   <span />
@@ -52,8 +66,8 @@ export default function Projects() {
                 {portfolioContent.projectsSection.previewUnavailableLabel}
               </p>
 
+              {/* Mark projects selected for featured areas and verification follow-up. */}
               <div className={styles["projects__badges"]}>
-                {/* Show the badge when this project is selected for featured areas. */}
                 {project.featured && (
                   <span className={styles["projects__badge"]}>
                     {portfolioContent.projectsSection.featuredLabel}
@@ -66,11 +80,13 @@ export default function Projects() {
                 )}
               </div>
 
+              {/* Present the project title and verified summary. */}
               <h3 className={styles["projects__card-title"]}>
                 {project.title}
               </h3>
               <p className={styles["projects__summary"]}>{project.summary}</p>
 
+              {/* Display the known technologies or the existing fallback message. */}
               <div className={styles["projects__technologies"]}>
                 {project.technologies.length > 0 ? (
                   project.technologies.map((technology) => (
@@ -91,6 +107,7 @@ export default function Projects() {
                 )}
               </div>
 
+              {/* Show only links that are available for this project. */}
               <div className={styles["projects__links"]}>
                 {project.caseStudyUrl && (
                   <a
@@ -131,11 +148,26 @@ export default function Projects() {
           ))}
         </div>
 
+        {/* Keep the full-showcase route on Home and GitHub discovery on the Projects page. */}
         <footer className={styles["projects__footer"]}>
           <p>{portfolioContent.projectsSection.footerPrompt}</p>
-          <Link className={styles["projects__portfolio-link"]} href="/projects">
-            {portfolioContent.projectsSection.openShowcaseLabel}
-          </Link>
+          {isHomeView ? (
+            <Link
+              className={styles["projects__portfolio-link"]}
+              href={portfolioContent.projectsSection.showcaseHref}
+            >
+              {portfolioContent.projectsSection.openShowcaseLabel}
+            </Link>
+          ) : (
+            <a
+              className={styles["projects__portfolio-link"]}
+              href={portfolioContent.projectsSection.repositoriesHref}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {portfolioContent.projectsSection.repositoriesLabel}
+            </a>
+          )}
           <a
             className={styles["projects__portfolio-link"]}
             href={portfolioRequestUrl}

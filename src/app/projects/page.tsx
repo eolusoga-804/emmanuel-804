@@ -13,7 +13,8 @@ export default function ProjectsPage() {
   return (
     <>
       <main className={styles["projects-page"]} aria-label="Project showcase">
-        <Projects />
+        {/* Render the complete project catalog on its dedicated route. */}
+        <Projects view="all" />
       </main>
       <Footer />
     </>

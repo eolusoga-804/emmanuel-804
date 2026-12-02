@@ -261,6 +261,10 @@ export type PortfolioContent = {
     openShowcaseLabel: string;
     requestPortfolioLabel: string;
     portfolioRequestMessage: string;
+    // Store the Home showcase route and the public GitHub repositories destination.
+    showcaseHref: string;
+    repositoriesLabel: string;
+    repositoriesHref: string;
   };
   whyWorkSection: {
     eyebrow: string;
