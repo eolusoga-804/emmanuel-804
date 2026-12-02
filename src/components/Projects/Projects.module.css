@@ -43,6 +43,35 @@
   gap: 1rem;
 }
 
+/* Separate the featured projects from the full project catalog. */
+.projects__featured-section {
+  margin-bottom: clamp(2rem, 5vw, 3.5rem);
+}
+
+/* Give both project collections the same responsive card layout. */
+.projects__featured-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+/* Set a clear heading style for the dedicated page's project sections. */
+.projects__section-title {
+  margin: 0 0 1.2rem;
+  color: var(--text-primary);
+  font-size: clamp(1.3rem, 2.4vw, 1.8rem);
+  line-height: 1.25;
+}
+
+/* Place the complete catalog on its own solid theme-aware surface. */
+.projects__catalog {
+  padding: clamp(1.2rem, 3vw, 2rem);
+  border: 1px solid var(--border-subtle);
+  border-radius: 1.4rem;
+  background: var(--surface-background);
+  box-shadow: var(--glass-shadow);
+}
+
 .projects__card {
   min-width: 0;
   padding: 0.85rem;
@@ -289,14 +318,18 @@
   box-shadow: var(--glass-shadow);
 }
 
+/* Keep both project collections in two columns on medium screens. */
 @media (max-width: 900px) {
-  .projects__grid {
+  .projects__grid,
+  .projects__featured-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
+/* Stack both project collections on narrow screens. */
 @media (max-width: 620px) {
-  .projects__grid {
+  .projects__grid,
+  .projects__featured-grid {
     grid-template-columns: 1fr;
   }
 

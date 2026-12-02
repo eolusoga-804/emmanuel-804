@@ -789,6 +789,9 @@ export const portfolioContent = {
     showcaseHref: "/projects",
     repositoriesLabel: "Browse all GitHub repositories",
     repositoriesHref: "https://github.com/eolusoga-804?tab=repositories",
+    // Name the two sections shown on the dedicated Projects page.
+    featuredSectionTitle: "Featured projects",
+    catalogSectionTitle: "All projects",
   },
 
   whyWorkSection: {

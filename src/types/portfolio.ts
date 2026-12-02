@@ -265,6 +265,9 @@ export type PortfolioContent = {
     showcaseHref: string;
     repositoriesLabel: string;
     repositoriesHref: string;
+    // Provide editable headings for the featured row and full project catalog.
+    featuredSectionTitle: string;
+    catalogSectionTitle: string;
   };
   whyWorkSection: {
     eyebrow: string;
