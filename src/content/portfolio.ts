@@ -689,6 +689,8 @@ export const portfolioContent = {
       { label: "Career Journey", href: "/#career-journey" },
       { label: "Testimonials", href: "/#testimonials" },
       { label: "FAQ", href: "/#faq" },
+      // Link directly to the Home CTA section.
+      { label: "Start a project", href: "/#home-call-to-action" },
       { label: "Contact", href: "/contact" },
     ],
   },

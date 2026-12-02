@@ -11,6 +11,7 @@ export default function HomeCallToAction() {
   return (
     <section
       className={styles["home-cta"]}
+      id="home-call-to-action"
       data-section-spacing="standard"
       aria-labelledby="home-cta-title"
     >
