@@ -11,6 +11,7 @@ import CareerJourney from "@/components/CareerJourney/CareerJourney";
 import Testimonials from "@/components/Testimonials/Testimonials";
 import FAQ from "@/components/FAQ/FAQ";
 import Footer from "@/components/Footer/Footer";
+import HomeCallToAction from "@/components/HomeCallToAction/HomeCallToAction";
 import styles from "./page.module.css";
 
 export default function Home() {
@@ -29,6 +30,8 @@ export default function Home() {
         <CareerJourney />
         <Testimonials />
         <FAQ />
+        {/* Place the contact invitation after the FAQ section. */}
+        <HomeCallToAction />
       </main>
       <Footer />
     </>

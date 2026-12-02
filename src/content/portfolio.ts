@@ -659,6 +659,16 @@ export const portfolioContent = {
     accordionName: "faq-items",
   },
 
+  // Keep the Home CTA copy and contact destination editable in portfolio content.
+  homeCallToActionSection: {
+    eyebrow: "Next step",
+    title: "Ready to make something useful?",
+    message:
+      "Have a project, product idea, or design challenge in mind? Let’s talk through what you need and how I can help bring it to life.",
+    actionLabel: "Tell me about your project",
+    actionHref: "/contact",
+  },
+
   notFoundPage: {
     watermark: "404",
     eyebrow: "Route not found",

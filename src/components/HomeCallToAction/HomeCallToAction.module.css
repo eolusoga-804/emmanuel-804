@@ -1,0 +1,84 @@
+/* Center the CTA inside the shared page width with clear section spacing. */
+.home-cta {
+  width: 100%;
+  padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1.25rem, 4vw, 2rem);
+}
+
+/* Present the invitation on a raised, theme-aware surface. */
+.home-cta__panel {
+  width: min(100%, 74rem);
+  margin-inline: auto;
+  padding: clamp(2rem, 5vw, 4rem);
+  border: 1px solid var(--border-subtle);
+  border-radius: 1.5rem;
+  background:
+    radial-gradient(circle at 100% 0%, var(--ambient-glow), transparent 48%),
+    var(--surface-raised);
+  box-shadow: var(--glass-shadow);
+  text-align: center;
+}
+
+/* Mark the CTA as a distinct closing section. */
+.home-cta__eyebrow {
+  margin: 0 0 0.65rem;
+  color: var(--color-secondary);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Keep the headline readable across phones and wide displays. */
+.home-cta__title {
+  max-width: 46rem;
+  margin: 0 auto;
+  color: var(--text-primary);
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+/* Limit the message width so it stays easy to scan. */
+.home-cta__message {
+  max-width: 42rem;
+  margin: 1rem auto 0;
+  color: var(--text-muted);
+  line-height: 1.75;
+}
+
+/* Make the contact action clear and comfortable to activate. */
+.home-cta__action {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  margin-top: 1.5rem;
+  padding: 0.75rem 1.2rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--color-secondary);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    filter 180ms ease;
+}
+
+/* Add responsive feedback on devices with a precise hover pointer. */
+@media (hover: hover) and (pointer: fine) {
+  .home-cta__action:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px var(--ambient-glow);
+    filter: brightness(1.08);
+  }
+}
+
+/* Keep the action still for visitors who prefer reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  .home-cta__action {
+    transition: none;
+  }
+}

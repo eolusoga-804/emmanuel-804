@@ -311,6 +311,14 @@ export type PortfolioContent = {
     intro: string;
     accordionName: string;
   };
+  // Define the Home CTA content and its destination in one typed section.
+  homeCallToActionSection: {
+    eyebrow: string;
+    title: string;
+    message: string;
+    actionLabel: string;
+    actionHref: string;
+  };
   notFoundPage: {
     watermark: string;
     eyebrow: string;
