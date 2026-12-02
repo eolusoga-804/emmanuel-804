@@ -105,16 +105,17 @@ h6 {
   font-family: var(--font-poppins), Arial, sans-serif;
 }
 
-/* Keep button labels on the heading font rather than the body font. */
-button {
-  font-family: var(--font-poppins), Arial, sans-serif;
-}
-
+/* Inherit control sizing and weight from surrounding text styles. */
 button,
 input,
 textarea,
 select {
   font: inherit;
+}
+
+/* Apply the heading font to buttons after the shorthand resets font properties. */
+button {
+  font-family: var(--font-poppins), Arial, sans-serif;
 }
 
 img,
@@ -166,6 +167,13 @@ a {
 
   section[data-section-spacing="contact-outro"] {
     padding-block: 0 clamp(0.667rem, 1.667vw, 1.333rem);
+  }
+}
+
+/* Create more breathing room between sections on wide screens. */
+@media (min-width: 1200px) {
+  section[data-section-spacing] {
+    margin-block-end: clamp(1.5rem, 2vw, 2.5rem);
   }
 }
 
