@@ -103,7 +103,9 @@ export default function About() {
             aria-roledescription="carousel"
             aria-label={portfolioContent.aboutSection.carouselLabel}
           >
+            {/* Remount the active slide so its entrance transition plays after each selection. */}
             <article
+              key={activeIndex}
               className={styles["about__slide"]}
               role="group"
               aria-roledescription="slide"
