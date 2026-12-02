@@ -182,6 +182,15 @@
     animation-range: entry 30% cover 60%;
   }
 
+  /* Morph the section surface as the timeline moves through the viewport. */
+  .career-journey {
+    view-timeline-name: --career-section;
+    view-timeline-axis: block;
+    animation: career-background-morph linear both;
+    animation-timeline: --career-section;
+    animation-range: entry 0% exit 100%;
+  }
+
   @keyframes career-path-draw {
     to {
       transform: translateX(-50%) scaleY(1);
@@ -215,9 +224,26 @@
       transform: scale(1.12);
     }
   }
+
+  /* Shift the timeline surface at the viewport midpoint, then restore it. */
+  @keyframes career-background-morph {
+    0% {
+      background-color: var(--page-background);
+    }
+
+    50% {
+      background-color: var(--surface-background);
+    }
+
+    100% {
+      background-color: var(--page-background);
+    }
+  }
 }
 
+/* Keep the timeline static when visitors prefer reduced motion. */
 @media (prefers-reduced-motion: reduce) {
+  .career-journey,
   .career-journey__timeline::before,
   .career-journey__card,
   .career-journey__marker {

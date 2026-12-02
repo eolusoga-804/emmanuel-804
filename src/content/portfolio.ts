@@ -529,8 +529,9 @@ export const portfolioContent = {
       period: "October 2020 – December 2025",
       title: "Graphic Design Intern / Junior Graphic Designer",
       organization: "Yumarib Concept — Shomolu, Lagos, Nigeria",
+      // Keep the work summary concise while preserving its main responsibilities.
       description:
-        "Designed digital and print campaign materials, including flyers, brochures, posters, banners, business cards, advertisements, and social media graphics. Collaborated with senior designers on branding, promotional, and web design projects, and produced website banners, icons, illustrations, and other digital assets. Applied typography, color theory, layout, composition, and visual hierarchy. Managed multiple assignments to deadlines, incorporated feedback, and adapted designs to changing requirements. Developed practical experience in client communication, constructive criticism, collaboration, and visual problem-solving.",
+        "Designed print and digital campaign materials, website assets, and brand visuals. Collaborated with senior designers, applied core design principles, met deadlines, and incorporated feedback across multiple assignments.",
     },
     {
       // Retain the ongoing development entry as its own category.
