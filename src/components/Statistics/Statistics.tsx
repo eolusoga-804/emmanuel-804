@@ -127,6 +127,7 @@ export default function Statistics() {
       aria-labelledby="statistics-title"
     >
       <div className={styles["statistics__content"]}>
+        {/* Introduce the section with the shared zoom-in heading treatment. */}
         <header
           className={styles["statistics__header"]}
           data-aos="zoom-in"
@@ -140,20 +141,30 @@ export default function Statistics() {
           </h2>
         </header>
 
+        {/* Render both fixed profile facts and the live project total. */}
         <ul className={styles["statistics__grid"]}>
-          {statistics.map((statistic) => (
-            <li className={styles["statistics__card"]} key={statistic.label}>
-              <StatisticCounter
-                value={statistic.value}
-                locale={portfolioContent.statisticsSection.numberLocale}
-                reduceMotion={prefersReducedMotion}
-              />
-              <h3 className={styles["statistics__label"]}>{statistic.label}</h3>
-              <p className={styles["statistics__context"]}>
-                {statistic.context}
-              </p>
-            </li>
-          ))}
+          {statistics.map((statistic) => {
+            const value =
+              statistic.source === "projects"
+                ? portfolioContent.projects.length
+                : statistic.value;
+
+            return (
+              <li className={styles["statistics__card"]} key={statistic.label}>
+                <StatisticCounter
+                  value={value}
+                  locale={portfolioContent.statisticsSection.numberLocale}
+                  reduceMotion={prefersReducedMotion}
+                />
+                <h3 className={styles["statistics__label"]}>
+                  {statistic.label}
+                </h3>
+                <p className={styles["statistics__context"]}>
+                  {statistic.context}
+                </p>
+              </li>
+            );
+          })}
         </ul>
       </div>
     </section>

@@ -48,11 +48,20 @@ export type Testimonial = {
   image: string | null;
 };
 
-export type Statistic = {
-  value: number;
-  label: string;
-  context: string;
-};
+// Allow profile statistics to use a fixed value or a live project count.
+export type Statistic =
+  | {
+      value: number;
+      source?: never;
+      label: string;
+      context: string;
+    }
+  | {
+      value?: never;
+      source: "projects";
+      label: string;
+      context: string;
+    };
 
 export type FAQ = {
   question: string;

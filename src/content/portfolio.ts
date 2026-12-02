@@ -547,7 +547,7 @@ export const portfolioContent = {
   // No approved testimonial copy or author photos were supplied.
   testimonials: [] as PortfolioContent["testimonials"],
 
-  // Keep these counts aligned with the profile facts shown below.
+  // Keep profile facts explicit and derive the project total from the catalog.
   statistics: [
     {
       value: 3,
@@ -564,6 +564,12 @@ export const portfolioContent = {
       value: 2,
       label: "Languages",
       context: "English and Yoruba.",
+    },
+    // Count all projects listed in the dedicated project catalog.
+    {
+      source: "projects",
+      label: "Projects",
+      context: "Featured and additional work in the portfolio showcase.",
     },
   ],
 
