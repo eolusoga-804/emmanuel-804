@@ -1,6 +1,9 @@
+/* Separate Testimonials from adjacent sections with a theme-aware surface. */
 .testimonials {
   width: 100%;
   padding: clamp(4rem, 8vw, 6rem) clamp(1.25rem, 4vw, 2rem);
+  border-block: 1px solid var(--border-subtle);
+  background: var(--surface-background);
   scroll-margin-top: 5.5rem;
 }
 
@@ -34,9 +37,8 @@
   padding: clamp(1.2rem, 4vw, 2rem);
   border: 1px solid var(--border-subtle);
   border-radius: 1.3rem;
-  background:
-    radial-gradient(circle at 100% 0%, var(--ambient-glow), transparent 45%),
-    var(--surface-background);
+  /* Use a solid card surface that adapts to the current theme. */
+  background: var(--surface-raised);
   box-shadow: var(--glass-shadow);
   backdrop-filter: blur(18px);
 }
@@ -153,9 +155,8 @@
   padding: clamp(2rem, 6vw, 4rem) 1.5rem;
   border: 1px solid var(--border-subtle);
   border-radius: 1.3rem;
-  background:
-    radial-gradient(circle at 100% 0%, var(--ambient-glow), transparent 45%),
-    var(--surface-background);
+  /* Keep the empty state on a solid, readable card surface. */
+  background: var(--surface-raised);
   box-shadow: var(--glass-shadow);
   text-align: center;
   backdrop-filter: blur(18px);
