@@ -792,6 +792,12 @@ export const portfolioContent = {
     // Name the two sections shown on the dedicated Projects page.
     featuredSectionTitle: "Featured projects",
     catalogSectionTitle: "All projects",
+    // Keep the project catalog filter and sorting messages editable.
+    technologyFiltersLabel: "Filter by popular technology",
+    allTechnologiesLabel: "All technologies",
+    sortAscendingLabel: "Sort A to Z",
+    sortDescendingLabel: "Sort Z to A",
+    emptyFilterMessage: "No projects use this technology yet.",
   },
 
   whyWorkSection: {

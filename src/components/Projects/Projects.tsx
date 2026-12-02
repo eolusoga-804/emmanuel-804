@@ -1,4 +1,23 @@
+import { useState } from "react";
 import Link from "next/link";
+import {
+  faArrowDownZA,
+  faArrowUpAZ,
+  faBolt,
+  faCloudArrowDown,
+  faCode,
+  faDatabase,
+  faLayerGroup,
+} from "@fortawesome/free-solid-svg-icons";
+import {
+  faCss3Alt,
+  faHtml5,
+  faJs,
+  faReact,
+  faTypescript,
+} from "@fortawesome/free-brands-svg-icons";
+import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import type { Project } from "@/types/portfolio";
 import { portfolioContent } from "@/content/portfolio";
 import styles from "./Projects.module.css";
@@ -7,11 +26,59 @@ type ProjectsProps = {
   view: "home" | "all";
 };
 
+type SortDirection = "ascending" | "descending";
+
+// Match common project technologies with recognizable Font Awesome symbols.
+const technologyIcons: Record<string, IconDefinition> = {
+  HTML: faHtml5,
+  CSS: faCss3Alt,
+  JavaScript: faJs,
+  React: faReact,
+  TypeScript: faTypescript,
+  Vite: faBolt,
+  "REST APIs": faCloudArrowDown,
+  "Local Storage": faDatabase,
+};
+
 export default function Projects({ view }: ProjectsProps) {
   const isHomeView = view === "home";
   const allProjects = portfolioContent.projects;
   const featuredProjects = allProjects.filter((project) => project.featured);
   const homeProjects = isHomeView ? featuredProjects : allProjects;
+  const [selectedTechnology, setSelectedTechnology] = useState<string | null>(
+    null,
+  );
+  const [sortDirection, setSortDirection] =
+    useState<SortDirection>("ascending");
+
+  // Count technology use so filter choices reflect the actual project catalog.
+  const technologyCounts = allProjects.reduce((counts, project) => {
+    project.technologies.forEach((technology) => {
+      counts.set(technology, (counts.get(technology) ?? 0) + 1);
+    });
+    return counts;
+  }, new Map<string, number>());
+
+  // Show the eight most-used technologies, with alphabetical ties for stability.
+  const popularTechnologies = Array.from(technologyCounts.entries())
+    .sort(
+      ([leftName, leftCount], [rightName, rightCount]) =>
+        rightCount - leftCount || leftName.localeCompare(rightName),
+    )
+    .slice(0, 8)
+    .map(([technology]) => technology);
+
+  // Filter and sort a new array without mutating the central project content.
+  const filteredCatalogProjects = allProjects
+    .filter(
+      (project) =>
+        selectedTechnology === null ||
+        project.technologies.includes(selectedTechnology),
+    )
+    .sort((left, right) => {
+      const comparison = left.title.localeCompare(right.title);
+      return sortDirection === "ascending" ? comparison : -comparison;
+    });
 
   const portfolioRequestUrl = `${
     portfolioContent.contact.whatsappUrl
@@ -152,7 +219,7 @@ export default function Projects({ view }: ProjectsProps) {
               </div>
             </section>
 
-            {/* Show every project, including featured entries, on a solid surface. */}
+            {/* Provide filters and sorting for the complete project catalog. */}
             <section
               className={styles["projects__catalog"]}
               aria-labelledby="projects-catalog-title"
@@ -163,9 +230,92 @@ export default function Projects({ view }: ProjectsProps) {
               >
                 {portfolioContent.projectsSection.catalogSectionTitle}
               </h3>
-              <div className={styles["projects__grid"]}>
-                {allProjects.map(renderProjectCard)}
+
+              <div className={styles["projects__catalog-controls"]}>
+                <div
+                  className={styles["projects__filter-group"]}
+                  role="group"
+                  aria-label={
+                    portfolioContent.projectsSection.technologyFiltersLabel
+                  }
+                >
+                  <button
+                    className={`${styles["projects__filter-button"]} ${
+                      selectedTechnology === null
+                        ? styles["projects__filter-button--active"]
+                        : ""
+                    }`}
+                    type="button"
+                    aria-pressed={selectedTechnology === null}
+                    onClick={() => setSelectedTechnology(null)}
+                  >
+                    <FontAwesomeIcon icon={faLayerGroup} aria-hidden="true" />
+                    <span>
+                      {portfolioContent.projectsSection.allTechnologiesLabel}
+                    </span>
+                  </button>
+
+                  {popularTechnologies.map((technology) => (
+                    <button
+                      className={`${styles["projects__filter-button"]} ${
+                        selectedTechnology === technology
+                          ? styles["projects__filter-button--active"]
+                          : ""
+                      }`}
+                      key={technology}
+                      type="button"
+                      aria-pressed={selectedTechnology === technology}
+                      onClick={() => setSelectedTechnology(technology)}
+                    >
+                      <FontAwesomeIcon
+                        icon={technologyIcons[technology] ?? faCode}
+                        aria-hidden="true"
+                      />
+                      <span>{technology}</span>
+                    </button>
+                  ))}
+                </div>
+
+                {/* Toggle alphabetical order and announce the next sort action. */}
+                <button
+                  className={styles["projects__sort-button"]}
+                  type="button"
+                  aria-label={
+                    sortDirection === "ascending"
+                      ? portfolioContent.projectsSection.sortDescendingLabel
+                      : portfolioContent.projectsSection.sortAscendingLabel
+                  }
+                  onClick={() =>
+                    setSortDirection((direction) =>
+                      direction === "ascending" ? "descending" : "ascending",
+                    )
+                  }
+                >
+                  <FontAwesomeIcon
+                    icon={
+                      sortDirection === "ascending"
+                        ? faArrowUpAZ
+                        : faArrowDownZA
+                    }
+                    aria-hidden="true"
+                  />
+                  <span>
+                    {sortDirection === "ascending"
+                      ? portfolioContent.projectsSection.sortAscendingLabel
+                      : portfolioContent.projectsSection.sortDescendingLabel}
+                  </span>
+                </button>
               </div>
+
+              {filteredCatalogProjects.length > 0 ? (
+                <div className={styles["projects__grid"]}>
+                  {filteredCatalogProjects.map(renderProjectCard)}
+                </div>
+              ) : (
+                <p className={styles["projects__empty"]} role="status">
+                  {portfolioContent.projectsSection.emptyFilterMessage}
+                </p>
+              )}
             </section>
           </>
         )}

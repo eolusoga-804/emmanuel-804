@@ -268,6 +268,12 @@ export type PortfolioContent = {
     // Provide editable headings for the featured row and full project catalog.
     featuredSectionTitle: string;
     catalogSectionTitle: string;
+    // Provide accessible labels and feedback for the project catalog controls.
+    technologyFiltersLabel: string;
+    allTechnologiesLabel: string;
+    sortAscendingLabel: string;
+    sortDescendingLabel: string;
+    emptyFilterMessage: string;
   };
   whyWorkSection: {
     eyebrow: string;
