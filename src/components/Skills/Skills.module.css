@@ -111,12 +111,13 @@
   list-style: none;
 }
 
+/* Keep the skill pill outlines while removing their filled backgrounds. */
 .skills__item {
   flex: 0 0 auto;
   padding: 0.55rem 0.8rem;
   border: 1px solid var(--border-subtle);
   border-radius: 999px;
-  background: var(--surface-raised);
+  background: transparent;
   color: var(--text-primary);
   font-size: 0.83rem;
   line-height: 1.2;
