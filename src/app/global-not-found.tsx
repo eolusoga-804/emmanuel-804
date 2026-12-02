@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Google_Sans_Flex, Montserrat, Poppins } from "next/font/google";
 import { portfolioContent } from "@/content/portfolio";
 import NotFoundPage from "@/components/NotFoundPage/NotFoundPage";
 import "./globals.css";
 
-// Keep the global not-found layout on the same font fallback configuration.
+// Keep the global 404 layout consistent with the site's body font.
 const googleSansFlex = Google_Sans_Flex({
   variable: "--font-google-sans-flex",
   subsets: ["latin"],
@@ -12,13 +13,14 @@ const googleSansFlex = Google_Sans_Flex({
   adjustFontFallback: false,
 });
 
-// Register the same About display font in the global not-found layout.
+// Register Montserrat for the shared identity styling.
 const montserrat = Montserrat({
   variable: "--font-montserrat",
   subsets: ["latin"],
   weight: "600",
 });
 
+// Register Poppins for page headings.
 const poppins = Poppins({
   variable: "--font-poppins",
   subsets: ["latin"],
@@ -36,9 +38,21 @@ export default function GlobalNotFound() {
     <html
       lang="en"
       data-theme="light"
+      suppressHydrationWarning
       className={`${googleSansFlex.variable} ${poppins.variable} ${montserrat.variable}`}
     >
       <body>
+        {/* Restore the visitor's saved theme before the page becomes interactive. */}
+        <Script id="not-found-theme-init" strategy="beforeInteractive">
+          {`try {
+            const savedTheme = localStorage.getItem("${portfolioContent.floatingControls.themeStorageKey}");
+            if (savedTheme === "light" || savedTheme === "dark") {
+              document.documentElement.dataset.theme = savedTheme;
+            }
+          } catch {
+            // Keep the default light theme when browser storage is unavailable.
+          }`}
+        </Script>
         <NotFoundPage />
       </body>
     </html>

@@ -21,22 +21,30 @@
   font-weight: 700;
   letter-spacing: -0.12em;
   line-height: 0.8;
-  opacity: 0.045;
+  /* Make the 404 watermark visible behind the panel in both themes. */
+  opacity: 0.13;
   pointer-events: none;
   transform: translate(-55%, -50%);
   user-select: none;
 }
 
+/* Increase panel transparency while preserving contrast and text clarity. */
 .not-found__panel {
+  position: relative;
   z-index: 1;
   width: min(100%, 54rem);
   padding: clamp(1.5rem, 6vw, 4rem);
   border: 1px solid var(--border-subtle);
   border-radius: 1.5rem;
-  background: var(--surface-background);
+  background: color-mix(in srgb, var(--surface-raised) 74%, transparent);
   box-shadow: var(--glass-shadow);
   text-align: center;
-  backdrop-filter: blur(18px);
+  backdrop-filter: blur(22px) saturate(1.2);
+}
+
+/* Retain watermark visibility without overpowering the dark-theme panel. */
+:global(html[data-theme="dark"]) .not-found__watermark {
+  opacity: 0.1;
 }
 
 .not-found__eyebrow {
