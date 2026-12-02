@@ -236,6 +236,23 @@ a {
   }
 }
 
+/* Scale standard eyebrow labels from 0.82rem to 1.107rem. */
+body [class*="__eyebrow"] {
+  font-size: 1.107rem;
+}
+
+/* Scale the existing 1.1rem CTA eyebrows to 1.485rem. */
+body [class*="home-cta__eyebrow"],
+body [class*="why-work__eyebrow"],
+body [class*="projects-outro__eyebrow"] {
+  font-size: 1.485rem;
+}
+
+/* Scale the loading eyebrow from 0.75rem to 1.0125rem. */
+body [class*="loading-screen__eyebrow"] {
+  font-size: 1.0125rem;
+}
+
 @media (min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {
   :where(
     a,
