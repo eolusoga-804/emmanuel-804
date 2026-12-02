@@ -40,9 +40,14 @@
   min-width: 0;
 }
 
+/* Style the brand as a text button while retaining its existing identity look. */
 .footer__brand {
   margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
   color: var(--text-primary);
+  cursor: pointer;
   font-family: var(--font-poppins), sans-serif;
   font-size: 1.25rem;
   font-weight: 700;
@@ -55,9 +60,38 @@
   line-height: 1.7;
 }
 
+/* Animate the message area so the Footer height follows the expanded state. */
+.footer__message-wrap {
+  display: grid;
+  grid-template-rows: 1fr;
+  margin-top: 0.5rem;
+  opacity: 1;
+  transition:
+    grid-template-rows 360ms cubic-bezier(0.2, 0.75, 0.25, 1),
+    margin 360ms ease,
+    opacity 240ms ease;
+}
+
+/* Clip the message while its parent grid row collapses or expands. */
+.footer__message-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Remove the mobile message from the layout while keeping it in the DOM. */
+.footer__message-wrap--collapsed {
+  grid-template-rows: 0fr;
+  margin-top: 0;
+  opacity: 0;
+}
+
+/* Preserve the message's readable width and spacing when it is open. */
 .footer__message {
   max-width: 38rem;
-  margin: 0.5rem 0 1rem;
+  margin: 0 0 1rem;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  line-height: 1.7;
 }
 
 .footer__copyright {
@@ -170,11 +204,13 @@
   }
 }
 
+/* Respect reduced-motion preferences for the message and icon links. */
 @media (prefers-reduced-motion: reduce) {
   .footer__watermark {
     animation: none;
   }
 
+  .footer__message-wrap,
   .footer__icon-link {
     transition: none;
   }

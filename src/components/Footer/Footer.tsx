@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
 import {
@@ -17,11 +17,31 @@ import {
 import { portfolioContent } from "@/content/portfolio";
 import styles from "./Footer.module.css";
 
+const mobileFooterQuery = "(max-width: 767px)";
+
 const socialIcons: Record<string, IconDefinition> = {
   LinkedIn: faLinkedin,
   X: faXTwitter,
   GitHub: faGithub,
 };
+
+// Subscribe to mobile breakpoint changes for responsive Footer behavior.
+function subscribeToMobileFooter(onChange: () => void) {
+  const mediaQuery = window.matchMedia(mobileFooterQuery);
+  mediaQuery.addEventListener("change", onChange);
+
+  return () => mediaQuery.removeEventListener("change", onChange);
+}
+
+// Read the mobile layout breakpoint in the browser.
+function getMobileFooterSnapshot() {
+  return window.matchMedia(mobileFooterQuery).matches;
+}
+
+// Keep the server and first client render on the expanded layout.
+function getServerMobileFooterSnapshot() {
+  return false;
+}
 
 // Subscribe to no events because the calendar year changes only on a page load.
 function subscribeToYear() {
@@ -39,6 +59,12 @@ function getServerYearSnapshot() {
 }
 
 export default function Footer() {
+  const [isMessageOpen, setIsMessageOpen] = useState(false);
+  const isMobileLayout = useSyncExternalStore(
+    subscribeToMobileFooter,
+    getMobileFooterSnapshot,
+    getServerMobileFooterSnapshot,
+  );
   const year = useSyncExternalStore(
     subscribeToYear,
     getYearSnapshot,
@@ -51,19 +77,47 @@ export default function Footer() {
   const whatsappHref = `${contact.whatsappUrl}?text=${encodeURIComponent(
     footer.whatsappMessage,
   )}`;
+  const isMessageVisible = !isMobileLayout || isMessageOpen;
+  const messageClassName = isMessageVisible
+    ? styles["footer__message-wrap"]
+    : `${styles["footer__message-wrap"]} ${styles["footer__message-wrap--collapsed"]}`;
 
   return (
     <footer className={styles.footer}>
+      {/* Keep the animated wordmark decorative behind the Footer content. */}
       <span className={styles["footer__watermark"]} aria-hidden="true">
         {portfolioContent.identity.displayName.toUpperCase()}
       </span>
 
       <div className={styles["footer__content"]}>
         <div className={styles["footer__intro"]}>
-          <p className={styles["footer__brand"]}>
+          {/* Use the brand button to toggle the message on mobile screens. */}
+          <button
+            className={styles["footer__brand"]}
+            type="button"
+            aria-expanded={isMobileLayout ? isMessageOpen : true}
+            aria-controls="footer-message"
+            onClick={() => {
+              if (isMobileLayout) {
+                setIsMessageOpen((isOpen) => !isOpen);
+              }
+            }}
+          >
             {portfolioContent.identity.displayName}
-          </p>
-          <p className={styles["footer__message"]}>{footer.message}</p>
+          </button>
+
+          {/* Animate the message wrapper so Footer height follows its content. */}
+          <div
+            className={messageClassName}
+            id="footer-message"
+            aria-hidden={!isMessageVisible}
+          >
+            <div className={styles["footer__message-inner"]}>
+              <p className={styles["footer__message"]}>{footer.message}</p>
+            </div>
+          </div>
+
+          {/* Keep the copyright line visible when the mobile message is closed. */}
           <p className={styles["footer__copyright"]}>
             © {year ? `${year} ` : ""}
             {portfolioContent.identity.fullName}
@@ -71,6 +125,7 @@ export default function Footer() {
         </div>
 
         <div className={styles["footer__details"]}>
+          {/* Use icon-only links for email, phone, WhatsApp, and the resume. */}
           <nav
             className={styles["footer__contact-icons"]}
             aria-label={footer.contactLabel}
@@ -131,6 +186,7 @@ export default function Footer() {
             </a>
           </nav>
 
+          {/* Keep social destinations as accessible icon-only links. */}
           <nav
             className={styles["footer__socials"]}
             aria-label={footer.socialsLabel}
@@ -158,6 +214,7 @@ export default function Footer() {
           </nav>
         </div>
 
+        {/* Keep legal labels grouped beneath the Footer content. */}
         <div
           className={styles["footer__legal"]}
           role="group"
