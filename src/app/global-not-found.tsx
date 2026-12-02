@@ -1,12 +1,21 @@
 import type { Metadata } from "next";
-import { Inter, Poppins } from "next/font/google";
+import { Google_Sans_Flex, Montserrat, Poppins } from "next/font/google";
 import { portfolioContent } from "@/content/portfolio";
 import NotFoundPage from "@/components/NotFoundPage/NotFoundPage";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
+// Keep the body and heading fonts consistent on the global not-found route.
+const googleSansFlex = Google_Sans_Flex({
+  variable: "--font-google-sans-flex",
   subsets: ["latin"],
+  weight: "variable",
+});
+
+// Register the same About display font in the global not-found layout.
+const montserrat = Montserrat({
+  variable: "--font-montserrat",
+  subsets: ["latin"],
+  weight: "600",
 });
 
 const poppins = Poppins({
@@ -26,7 +35,7 @@ export default function GlobalNotFound() {
     <html
       lang="en"
       data-theme="light"
-      className={`${inter.variable} ${poppins.variable}`}
+      className={`${googleSansFlex.variable} ${poppins.variable} ${montserrat.variable}`}
     >
       <body>
         <NotFoundPage />

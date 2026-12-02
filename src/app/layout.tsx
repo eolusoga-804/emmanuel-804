@@ -1,7 +1,7 @@
 import Script from "next/script";
 import { portfolioContent } from "@/content/portfolio";
 import { createPageMetadata } from "@/content/metadata";
-import { Inter, Poppins } from "next/font/google";
+import { Google_Sans_Flex, Montserrat, Poppins } from "next/font/google";
 import LoadingScreen from "@/components/LoadingScreen/LoadingScreen";
 import BackgroundEffects from "@/components/BackgroundEffects/BackgroundEffects";
 import FloatingControls from "@/components/FloatingControls/FloatingControls";
@@ -12,15 +12,24 @@ import AOSProvider from "@/components/AOSProvider/AOSProvider";
 
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
+// Load the variable body font so body copy can use light weights.
+const googleSansFlex = Google_Sans_Flex({
+  variable: "--font-google-sans-flex",
   subsets: ["latin"],
+  weight: "variable",
 });
 
 const poppins = Poppins({
   variable: "--font-poppins",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
+});
+
+// Load Montserrat at weight 600 for the name in the About section.
+const montserrat = Montserrat({
+  variable: "--font-montserrat",
+  subsets: ["latin"],
+  weight: "600",
 });
 
 export const metadata = createPageMetadata();
@@ -47,7 +56,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       data-theme="light"
       suppressHydrationWarning
-      className={`${inter.variable} ${poppins.variable} h-full antialiased`}
+      className={`${googleSansFlex.variable} ${poppins.variable} ${montserrat.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <Script id="theme-init" strategy="beforeInteractive">

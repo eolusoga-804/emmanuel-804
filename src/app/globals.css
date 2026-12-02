@@ -57,7 +57,10 @@
   --color-copy-muted: var(--text-muted);
   --color-brand: var(--color-secondary);
   --color-accent: var(--color-accent);
-  --font-sans: var(--font-inter);
+
+  /* Make the requested variable font the shared body font. */
+  --font-sans: var(--font-google-sans-flex);
+
   --font-heading: var(--font-poppins);
 }
 
@@ -83,7 +86,11 @@ body {
   margin: 0;
   background: var(--page-background);
   color: var(--text-primary);
-  font-family: var(--font-inter), Arial, sans-serif;
+
+  /* Use a light default weight for body copy. */
+  font-family: var(--font-google-sans-flex), Arial, sans-serif;
+  font-weight: 300;
+
   transition:
     background-color 180ms ease,
     color 180ms ease;
@@ -95,6 +102,11 @@ h3,
 h4,
 h5,
 h6 {
+  font-family: var(--font-poppins), Arial, sans-serif;
+}
+
+/* Keep button labels on the heading font rather than the body font. */
+button {
   font-family: var(--font-poppins), Arial, sans-serif;
 }
 

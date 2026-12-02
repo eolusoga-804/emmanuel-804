@@ -43,10 +43,12 @@
   padding: 0.85rem 0.4rem 0.2rem;
 }
 
+/* Give Emmanuel's name the requested Montserrat display treatment. */
 .about__caption strong {
   color: var(--text-primary);
-  font-family: var(--font-poppins), Arial, sans-serif;
+  font-family: var(--font-montserrat), Arial, sans-serif;
   font-size: 0.96rem;
+  font-weight: 600;
 }
 
 .about__caption span {
