@@ -313,9 +313,10 @@
   }
 }
 
+/* Float the ornament farther diagonally during each animation cycle. */
 @keyframes ornament-float {
   50% {
-    transform: translate3d(36px, -54px, 0);
+    transform: translate3d(54px, -81px, 0);
   }
 }
 
@@ -325,15 +326,17 @@
   }
 }
 
+/* Bounce the ornament farther upward while retaining its scale change. */
 @keyframes ornament-bounce {
   50% {
-    transform: translateY(-66px) scale(1.12);
+    transform: translateY(-90px) scale(1.12);
   }
 }
 
+/* Slide the ornament farther horizontally while it rotates. */
 @keyframes ornament-slide {
   50% {
-    transform: translateX(60px) rotate(18deg);
+    transform: translateX(90px) rotate(18deg);
   }
 }
 
@@ -351,7 +354,7 @@
   }
 }
 
-/* Rotate and lift the second added ornament. */
+/* Orbit the ornament through a wider vertical arc. */
 @keyframes ornament-orbit {
   0%,
   100% {
@@ -359,11 +362,11 @@
   }
 
   50% {
-    transform: translateY(-42px) rotate(180deg);
+    transform: translateY(-60px) rotate(180deg);
   }
 }
 
-/* Drift the third added ornament on a diagonal path. */
+/* Drift the ornament farther on its diagonal path. */
 @keyframes ornament-drift {
   0%,
   100% {
@@ -371,7 +374,7 @@
   }
 
   50% {
-    transform: translate(32px, -38px) rotate(16deg);
+    transform: translate(48px, -57px) rotate(16deg);
   }
 }
 
