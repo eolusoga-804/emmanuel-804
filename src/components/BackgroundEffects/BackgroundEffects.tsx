@@ -26,6 +26,11 @@ const ornamentClasses = [
   styles["background-effects__ornament--nine"],
   styles["background-effects__ornament--ten"],
   styles["background-effects__ornament--eleven"],
+  // Assign separate animation classes to the additional background ornaments.
+  styles["background-effects__ornament--twelve"],
+  styles["background-effects__ornament--thirteen"],
+  styles["background-effects__ornament--fourteen"],
+  styles["background-effects__ornament--fifteen"],
 ];
 
 export default function BackgroundEffects() {
@@ -85,6 +90,8 @@ export default function BackgroundEffects() {
   return (
     <div className={styles["background-effects"]} aria-hidden="true">
       <div className={styles["background-effects__grid"]} />
+      {/* Overlay a second theme-aware dot grid for added background depth. */}
+      <div className={styles["background-effects__grid--secondary"]} />
 
       <div className={styles["background-effects__orbs"]}>
         {orbClasses.map((className, index) => (

@@ -933,6 +933,23 @@ export const portfolioContent = {
   },
 
   backgroundEffects: {
-    ornamentSymbols: ["✦", "◇", "⌘", "⬡", "△", "✧", "◉", "↗", "⌁", "⬟", "▦"],
+    // Add varied geometric symbols for the extra background ornaments.
+    ornamentSymbols: [
+      "✦",
+      "◇",
+      "⌘",
+      "⬡",
+      "△",
+      "✧",
+      "◉",
+      "↗",
+      "⌁",
+      "⬟",
+      "▦",
+      "✺",
+      "⬢",
+      "◈",
+      "✹",
+    ],
   },
 } satisfies PortfolioContent;

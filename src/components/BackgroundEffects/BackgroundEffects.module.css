@@ -15,6 +15,11 @@
   --background-duration-10s: 10s;
   --background-duration-11s: 11s;
   --background-duration-12s: 12s;
+  /* Give each new infinite animation a separate timing value. */
+  --background-duration-13s: 13s;
+  --background-duration-14s: 14s;
+  --background-duration-15s: 15s;
+  --background-duration-16s: 16s;
 }
 
 .background-effects__grid {
@@ -27,6 +32,24 @@
   background-size: 54px 54px;
   mask-image: radial-gradient(ellipse at center, #000 15%, transparent 78%);
   animation: grid-drift var(--background-duration-12s) linear infinite;
+}
+
+/* Layer a subtle, animated dot pattern over the existing line grid. */
+.background-effects__grid--secondary {
+  position: absolute;
+  inset: -20%;
+  opacity: 0.42;
+  background-image: radial-gradient(var(--grid-line) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse at center, #000 10%, transparent 72%);
+  animation: secondary-grid-drift var(--background-duration-16s) linear infinite;
+}
+
+/* Rotate and soften the dot pattern in dark theme. */
+[data-theme="dark"] .background-effects__grid--secondary {
+  opacity: 0.36;
+  transform: rotate(-18deg) scale(1.25);
+  background-size: 34px 34px;
 }
 
 [data-theme="dark"] .background-effects__grid {
@@ -190,6 +213,39 @@
   animation: ornament-slide var(--background-duration-4s) ease-in-out infinite;
 }
 
+/* Give the new star a soft scale-and-rotate animation. */
+.background-effects__ornament--twelve {
+  top: 28%;
+  right: 38%;
+  color: var(--orb-color-5);
+  animation: ornament-twinkle var(--background-duration-13s) ease-in-out
+    infinite;
+}
+
+/* Let the hexagon rotate while drifting upward. */
+.background-effects__ornament--thirteen {
+  top: 67%;
+  right: 10%;
+  color: var(--orb-color-2);
+  animation: ornament-orbit var(--background-duration-14s) ease-in-out infinite;
+}
+
+/* Move the diamond along a slow diagonal path. */
+.background-effects__ornament--fourteen {
+  top: 81%;
+  left: 24%;
+  color: var(--orb-color-3);
+  animation: ornament-drift var(--background-duration-15s) ease-in-out infinite;
+}
+
+/* Pulse the final star with a separate scale rhythm. */
+.background-effects__ornament--fifteen {
+  top: 6%;
+  left: 70%;
+  color: var(--orb-color-4);
+  animation: ornament-pulse var(--background-duration-13s) ease-in-out infinite;
+}
+
 .background-effects__cursor-glow {
   position: absolute;
   top: var(--pointer-y, -400px);
@@ -281,6 +337,63 @@
   }
 }
 
+/* Twinkle the first added ornament with a gentle rotation. */
+@keyframes ornament-twinkle {
+  0%,
+  100% {
+    opacity: 0.48;
+    transform: rotate(-10deg) scale(0.9);
+  }
+
+  50% {
+    opacity: 0.88;
+    transform: rotate(18deg) scale(1.14);
+  }
+}
+
+/* Rotate and lift the second added ornament. */
+@keyframes ornament-orbit {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+
+  50% {
+    transform: translateY(-42px) rotate(180deg);
+  }
+}
+
+/* Drift the third added ornament on a diagonal path. */
+@keyframes ornament-drift {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(-12deg);
+  }
+
+  50% {
+    transform: translate(32px, -38px) rotate(16deg);
+  }
+}
+
+/* Pulse the final added ornament with a soft, repeating scale. */
+@keyframes ornament-pulse {
+  0%,
+  100% {
+    transform: scale(0.88);
+  }
+
+  50% {
+    transform: scale(1.16);
+  }
+}
+
+/* Move the secondary grid at a different pace from the line grid. */
+@keyframes secondary-grid-drift {
+  to {
+    background-position: 56px 56px;
+  }
+}
+
 @media (min-width: 768px) {
   .background-effects__ornaments {
     position: absolute;
@@ -308,8 +421,10 @@
   }
 }
 
+/* Stop both grid layers and all ornaments when reduced motion is preferred. */
 @media (prefers-reduced-motion: reduce) {
   .background-effects__grid,
+  .background-effects__grid--secondary,
   .background-effects__orb,
   .background-effects__ornament {
     animation: none;
