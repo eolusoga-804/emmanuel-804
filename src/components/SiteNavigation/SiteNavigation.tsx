@@ -130,32 +130,20 @@ export default function SiteNavigation() {
 
             <nav aria-label={portfolioContent.navigation.mobileLabel}>
               <ul className={styles["site-nav__panel-list"]}>
-                {portfolioContent.navigation.items.map((item, index) => (
+                {portfolioContent.navigation.items.map((item) => (
                   <li key={item.href}>
                     <a
-                      ref={index === 0 ? firstPanelLinkRef : undefined}
+                      ref={firstPanelLinkRef}
                       className={styles["site-nav__panel-link"]}
                       href={item.href}
                       onClick={closePanel}
                     >
-                      <span
-                        className={styles["site-nav__panel-number"]}
-                        aria-hidden="true"
-                      >
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
                       {item.label}
                     </a>
                   </li>
                 ))}
               </ul>
             </nav>
-
-            <div className={styles["site-nav__panel-contact"]}>
-              <span className={styles["site-nav__availability"]}>
-                {portfolioContent.navigation.availabilityLabel}
-              </span>
-            </div>
           </aside>
         </>
       )}

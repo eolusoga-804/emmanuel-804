@@ -166,7 +166,6 @@ export type PortfolioContent = {
     panelHeading: string;
     openLabel: string;
     closeLabel: string;
-    availabilityLabel: string;
     items: {
       label: string;
       href: string;

@@ -475,10 +475,9 @@ export const portfolioContent = {
     brandHref: "/#home",
     mainLabel: "Main navigation",
     mobileLabel: "Mobile navigation",
-    panelHeading: "Navigate",
+    panelHeading: "Navigation",
     openLabel: "Open navigation menu",
     closeLabel: "Close navigation menu",
-    availabilityLabel: "Available for work",
     items: [
       { label: "About", href: "/#about" },
       { label: "Skills", href: "/#skills" },
