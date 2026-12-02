@@ -12,11 +12,12 @@ import AOSProvider from "@/components/AOSProvider/AOSProvider";
 
 import "./globals.css";
 
-// Load the variable body font so body copy can use light weights.
+// Skip fallback-metric lookup because Next.js has no metrics for this font.
 const googleSansFlex = Google_Sans_Flex({
   variable: "--font-google-sans-flex",
   subsets: ["latin"],
   weight: "variable",
+  adjustFontFallback: false,
 });
 
 const poppins = Poppins({

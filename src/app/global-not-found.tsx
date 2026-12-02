@@ -4,11 +4,12 @@ import { portfolioContent } from "@/content/portfolio";
 import NotFoundPage from "@/components/NotFoundPage/NotFoundPage";
 import "./globals.css";
 
-// Keep the body and heading fonts consistent on the global not-found route.
+// Keep the global not-found layout on the same font fallback configuration.
 const googleSansFlex = Google_Sans_Flex({
   variable: "--font-google-sans-flex",
   subsets: ["latin"],
   weight: "variable",
+  adjustFontFallback: false,
 });
 
 // Register the same About display font in the global not-found layout.
