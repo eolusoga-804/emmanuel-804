@@ -67,91 +67,97 @@
   box-shadow: 0 18px 44px var(--ambient-glow);
 }
 
+/* Give the Responsive Website Development card a brighter blue-cyan glow. */
 .services__card:nth-child(1) {
   background:
     radial-gradient(
       circle at 100% 0%,
-      color-mix(in srgb, var(--orb-color-1) 30%, transparent),
+      color-mix(in srgb, var(--orb-color-1) 68%, transparent),
       transparent 55%
     ),
     radial-gradient(
       circle at 0% 100%,
-      color-mix(in srgb, var(--color-accent) 20%, transparent),
+      color-mix(in srgb, var(--color-accent) 50%, transparent),
       transparent 58%
     ),
     var(--surface-background);
 }
 
+/* Use a stronger blue glow to distinguish the Frontend Development card. */
 .services__card:nth-child(2) {
   background:
     radial-gradient(
       circle at 0% 0%,
-      color-mix(in srgb, var(--orb-color-6) 28%, transparent),
+      color-mix(in srgb, var(--orb-color-6) 66%, transparent),
       transparent 54%
     ),
     radial-gradient(
       circle at 100% 100%,
-      color-mix(in srgb, var(--color-secondary) 18%, transparent),
+      color-mix(in srgb, var(--color-secondary) 48%, transparent),
       transparent 58%
     ),
     var(--surface-background);
 }
 
+/* Give the UI/UX Design card a more visible violet ambient treatment. */
 .services__card:nth-child(3) {
   background:
     radial-gradient(
       circle at 100% 15%,
-      color-mix(in srgb, var(--orb-color-2) 28%, transparent),
+      color-mix(in srgb, var(--orb-color-2) 66%, transparent),
       transparent 55%
     ),
     radial-gradient(
       circle at 0% 100%,
-      color-mix(in srgb, var(--orb-color-7) 22%, transparent),
+      color-mix(in srgb, var(--orb-color-7) 52%, transparent),
       transparent 58%
     ),
     var(--surface-background);
 }
 
+/* Strengthen the rose and cyan color accents on the Landing Page Design card. */
 .services__card:nth-child(4) {
   background:
     radial-gradient(
       circle at 0% 15%,
-      color-mix(in srgb, var(--orb-color-4) 27%, transparent),
+      color-mix(in srgb, var(--orb-color-4) 64%, transparent),
       transparent 55%
     ),
     radial-gradient(
       circle at 100% 100%,
-      color-mix(in srgb, var(--color-accent) 18%, transparent),
+      color-mix(in srgb, var(--color-accent) 48%, transparent),
       transparent 58%
     ),
     var(--surface-background);
 }
 
+/* Make the Brand Identity Design card's gold and brand accents more visible. */
 .services__card:nth-child(5) {
   background:
     radial-gradient(
       circle at 100% 0%,
-      color-mix(in srgb, var(--orb-color-5) 28%, transparent),
+      color-mix(in srgb, var(--orb-color-5) 64%, transparent),
       transparent 56%
     ),
     radial-gradient(
       circle at 0% 100%,
-      color-mix(in srgb, var(--color-secondary) 18%, transparent),
+      color-mix(in srgb, var(--color-secondary) 48%, transparent),
       transparent 58%
     ),
     var(--surface-background);
 }
 
+/* Emphasize the green and cyan glow for the Graphic Design card. */
 .services__card:nth-child(6) {
   background:
     radial-gradient(
       circle at 0% 0%,
-      color-mix(in srgb, var(--orb-color-3) 27%, transparent),
+      color-mix(in srgb, var(--orb-color-3) 64%, transparent),
       transparent 54%
     ),
     radial-gradient(
       circle at 100% 100%,
-      color-mix(in srgb, var(--orb-color-1) 20%, transparent),
+      color-mix(in srgb, var(--orb-color-1) 50%, transparent),
       transparent 58%
     ),
     var(--surface-background);
