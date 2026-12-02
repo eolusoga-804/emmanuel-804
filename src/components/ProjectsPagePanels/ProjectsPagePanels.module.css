@@ -1,0 +1,126 @@
+/* Center both closing panels within the Projects page content width. */
+.projects-outro {
+  display: grid;
+  width: min(100%, 76rem);
+  gap: 1rem;
+  margin: clamp(2rem, 5vw, 3.5rem) auto 0;
+  padding-inline: clamp(1.25rem, 4vw, 2rem);
+}
+
+/* Give each panel a solid, elevated surface and enough room for its copy. */
+.projects-outro__panel {
+  position: relative;
+  display: flex;
+  min-height: 19rem;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-radius: 1.4rem;
+  background:
+    radial-gradient(circle at 100% 0%, var(--ambient-glow), transparent 52%),
+    var(--surface-raised);
+  box-shadow: var(--glass-shadow);
+}
+
+/* Tint the conversation panel with the current theme's brand color. */
+.projects-outro__panel--contact {
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      color-mix(in srgb, var(--color-accent) 24%, transparent),
+      transparent 56%
+    ),
+    var(--surface-raised);
+}
+
+/* Give the resume panel its own theme-aware violet accent. */
+.projects-outro__panel--resume {
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      color-mix(in srgb, var(--orb-color-2) 25%, transparent),
+      transparent 56%
+    ),
+    var(--surface-raised);
+}
+
+/* Keep all panel copy above the ambient background treatment. */
+.projects-outro__header {
+  position: relative;
+  z-index: 1;
+  max-width: 34rem;
+}
+
+/* Style the short panel introduction to match the site's section eyebrows. */
+.projects-outro__eyebrow {
+  margin: 0 0 0.65rem;
+  color: var(--color-secondary);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Give panel titles a clear but compact heading scale. */
+.projects-outro__title {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: clamp(1.45rem, 2.6vw, 2rem);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+/* Keep supporting copy readable within each panel. */
+.projects-outro__message {
+  margin: 0.9rem 0 0;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+/* Align both actions to the bottom of their panel. */
+.projects-outro__action {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  min-height: 2.8rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: auto;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  background: var(--surface-background);
+  color: var(--text-primary);
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    border-color 180ms ease;
+}
+
+/* Give panel actions a subtle lift on pointer-driven devices. */
+@media (hover: hover) and (pointer: fine) {
+  .projects-outro__action:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-accent);
+    box-shadow: 0 12px 28px var(--ambient-glow);
+  }
+}
+
+/* Place the two panels side by side on tablets and larger screens. */
+@media (min-width: 768px) {
+  .projects-outro {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Remove action motion for visitors who prefer reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  .projects-outro__action {
+    transition: none;
+  }
+}

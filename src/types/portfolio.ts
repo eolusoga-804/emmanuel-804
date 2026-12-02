@@ -275,6 +275,18 @@ export type PortfolioContent = {
     sortDescendingLabel: string;
     emptyFilterMessage: string;
   };
+  // Define the two closing panels on the dedicated Projects page.
+  projectsPagePanels: {
+    contactEyebrow: string;
+    contactTitle: string;
+    contactMessage: string;
+    contactActionLabel: string;
+    contactActionHref: string;
+    resumeEyebrow: string;
+    resumeTitle: string;
+    resumeMessage: string;
+    resumeActionLabel: string;
+  };
   whyWorkSection: {
     eyebrow: string;
     title: string;

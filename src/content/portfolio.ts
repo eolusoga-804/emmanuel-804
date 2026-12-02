@@ -800,6 +800,21 @@ export const portfolioContent = {
     emptyFilterMessage: "No projects use this technology yet.",
   },
 
+  // Keep the project page's contact and resume panel copy in portfolio content.
+  projectsPagePanels: {
+    contactEyebrow: "Have a project in mind?",
+    contactTitle: "Let's plan what comes next.",
+    contactMessage:
+      "Tell me what you are building, who it should serve, and the outcome you want. We can start with a focused conversation about scope and a practical next step.",
+    contactActionLabel: "Start a conversation",
+    contactActionHref: "/contact",
+    resumeEyebrow: "Prefer to review the background first?",
+    resumeTitle: "Get the concise professional overview.",
+    resumeMessage:
+      "Open the resume for a focused look at my education, experience, technical direction, and visual design background.",
+    resumeActionLabel: "View resume",
+  },
+
   whyWorkSection: {
     eyebrow: "Working together",
     title: "Why Work With Me",
