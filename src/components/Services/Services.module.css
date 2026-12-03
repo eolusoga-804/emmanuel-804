@@ -70,27 +70,28 @@
   pointer-events: none;
 }
 
-/* Give each service artifact a soft glow while keeping copy readable. */
+/* Make the animated service symbols larger and more visible behind the text. */
 .services__artifact {
   position: absolute;
   color: var(--orb-color-1);
-  opacity: 0.26;
-  filter: drop-shadow(0 0 0.65rem currentColor);
+  opacity: 0.42;
+  filter: drop-shadow(0 0 1rem currentColor);
 }
 
-/* Set distinct sizes and positions for the two icons in each card. */
+/* Enlarge and position the primary symbol in each service card. */
 .services__artifact--primary {
-  top: 1.4rem;
-  right: 1.5rem;
-  width: 2rem;
-  height: 2rem;
+  top: 1.1rem;
+  right: 1.2rem;
+  width: clamp(3rem, 5vw, 4rem);
+  height: clamp(3rem, 5vw, 4rem);
 }
 
+/* Enlarge and position the secondary symbol opposite the primary one. */
 .services__artifact--secondary {
-  right: 3.3rem;
-  bottom: 1.35rem;
-  width: 1.35rem;
-  height: 1.35rem;
+  right: 1.35rem;
+  bottom: 1.1rem;
+  width: clamp(2rem, 3.5vw, 2.8rem);
+  height: clamp(2rem, 3.5vw, 2.8rem);
 }
 
 /* Animate each icon with its own continuous movement pattern. */
