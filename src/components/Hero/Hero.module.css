@@ -34,11 +34,12 @@
   box-shadow: 0 0 0.8rem var(--color-success);
 }
 
+/* Scale the full name by 1.35 while keeping it responsive across screen sizes. */
 .hero__title {
   margin: 0;
   color: var(--text-primary);
-  font-size: clamp(2.3rem, 6.5vw, 4.8rem);
-  font-weight: 700;
+  font-size: clamp(3.105rem, 8.775vw, 6.48rem);
+  font-weight: 900;
   line-height: 1.08;
   letter-spacing: -0.045em;
   text-wrap: balance;
