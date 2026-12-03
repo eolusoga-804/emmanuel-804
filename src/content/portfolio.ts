@@ -372,37 +372,6 @@ export const portfolioContent = {
       githubUrl:
         "https://github.com/eolusoga-804/Datheon_Full_Stack_Web_Development_Internship",
     },
-    // Include the profile repository as a GitHub Markdown branding project.
-    {
-      title: "GitHub Profile README",
-      summary:
-        "A GitHub profile presentation featuring a developer introduction, technology badges, and selected project links.",
-      featured: false,
-      verificationNeeded: false,
-      technologies: ["GitHub", "Markdown"],
-      caseStudyUrl: null,
-      liveUrl: "https://github.com/eolusoga-804",
-      githubUrl: "https://github.com/eolusoga-804/README.md",
-    },
-    // List the current portfolio as a project with its deployed site and source.
-    {
-      title: "Emmanuel#804 Portfolio",
-      summary:
-        "A responsive portfolio presenting Emmanuel's background, services, projects, career journey, and contact options.",
-      featured: false,
-      verificationNeeded: false,
-      technologies: [
-        "Next.js",
-        "React",
-        "TypeScript",
-        "CSS Modules",
-        "Font Awesome",
-        "AOS",
-      ],
-      caseStudyUrl: null,
-      liveUrl: "https://emmanuel-804.netlify.app/",
-      githubUrl: "https://github.com/eolusoga-804/emmanuel-804",
-    },
   ],
 
   strengths: [
