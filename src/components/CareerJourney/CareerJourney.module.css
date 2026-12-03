@@ -75,9 +75,10 @@
   padding: 1.2rem 1.3rem;
   border: 1px solid var(--border-subtle);
   border-radius: 1.1rem;
-  background: var(--surface-background);
-  box-shadow: var(--glass-shadow);
-  backdrop-filter: blur(16px);
+  /* Leave the Education and Work timeline card transparent over the page. */
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
 }
 
 .career-journey__entry:nth-child(even) .career-journey__card {
@@ -182,13 +183,11 @@
     animation-range: entry 30% cover 60%;
   }
 
-  /* Morph the section surface as the timeline moves through the viewport. */
-  .career-journey {
-    view-timeline-name: --career-section;
-    view-timeline-axis: block;
-    animation: career-background-morph linear both;
-    animation-timeline: --career-section;
-    animation-range: entry 0% exit 100%;
+  /* Keep the timeline card borders in view without animating a solid fill. */
+  .career-journey__card {
+    animation: career-card-highlight linear both;
+    animation-timeline: --career-entry;
+    animation-range: entry 30% cover 60%;
   }
 
   @keyframes career-path-draw {
@@ -197,14 +196,13 @@
     }
   }
 
+  /* Highlight the active timeline card by changing only its border color. */
   @keyframes career-card-highlight {
     from {
-      background: var(--surface-background);
       border-color: var(--border-subtle);
     }
 
     to {
-      background: var(--surface-raised);
       border-color: var(--color-accent);
     }
   }
@@ -222,21 +220,6 @@
       border-color: var(--color-secondary);
       box-shadow: 0 0 1.2rem var(--ambient-glow);
       transform: scale(1.12);
-    }
-  }
-
-  /* Shift the timeline surface at the viewport midpoint, then restore it. */
-  @keyframes career-background-morph {
-    0% {
-      background-color: var(--page-background);
-    }
-
-    50% {
-      background-color: var(--surface-background);
-    }
-
-    100% {
-      background-color: var(--page-background);
     }
   }
 }
