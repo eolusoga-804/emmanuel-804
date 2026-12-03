@@ -22,6 +22,31 @@ export default function SiteNavigation() {
     return () => window.removeEventListener("scroll", updateScrollState);
   }, []);
 
+  // Prevent the page behind the mobile navigation panel from scrolling.
+  useEffect(() => {
+    if (!isPanelOpen) return;
+
+    const previousBodyOverflow = document.body.style.overflow;
+    const mobilePanelQuery = window.matchMedia("(max-width: 959px)");
+
+    document.body.style.overflow = "hidden";
+
+    // Close the panel if the viewport changes to the desktop navigation layout.
+    const closePanelOnDesktop = (event: MediaQueryListEvent) => {
+      if (!event.matches) {
+        setIsPanelOpen(false);
+      }
+    };
+
+    mobilePanelQuery.addEventListener("change", closePanelOnDesktop);
+
+    // Restore the page's previous scroll behavior when the panel closes.
+    return () => {
+      document.body.style.overflow = previousBodyOverflow;
+      mobilePanelQuery.removeEventListener("change", closePanelOnDesktop);
+    };
+  }, [isPanelOpen]);
+
   useEffect(() => {
     if (!isPanelOpen) return;
 
