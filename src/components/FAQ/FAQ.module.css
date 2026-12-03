@@ -92,6 +92,36 @@
   transform: rotate(45deg);
 }
 
+/* Animate the answer track open and closed without changing the FAQ markup flow. */
+.faq__answer-shell {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 420ms cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+/* Expand the answer track when its details item is open. */
+.faq__item[open] .faq__answer-shell {
+  grid-template-rows: 1fr;
+}
+
+/* Fade and lift the answer copy as its container expands. */
+.faq__answer-inner {
+  min-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(-0.35rem);
+  transition:
+    opacity 280ms ease,
+    transform 360ms cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+/* Show the answer copy in its resting position when expanded. */
+.faq__item[open] .faq__answer-inner {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Keep answer spacing and readable text styling inside the animated track. */
 .faq__answer {
   padding: 0 1.2rem 1.1rem;
   color: var(--text-muted);
@@ -99,6 +129,7 @@
   line-height: 1.7;
 }
 
+/* Remove default paragraph margins inside the answer. */
 .faq__answer p {
   margin: 0;
 }
@@ -108,13 +139,23 @@
     padding-inline: 0.9rem;
   }
 
+  /* Keep the animated answer inset aligned with the narrower question row. */
   .faq__answer {
     padding-inline: 0.9rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .faq__toggle {
+  /* Disable FAQ motion for visitors who request reduced animation. */
+  .faq__toggle,
+  .faq__answer-shell,
+  .faq__answer-inner {
     transition: none;
+  }
+
+  /* Keep the answer fully visible when its FAQ item is open. */
+  .faq__answer-inner {
+    opacity: 1;
+    transform: none;
   }
 }

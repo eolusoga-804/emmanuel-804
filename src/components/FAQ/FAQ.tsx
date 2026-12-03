@@ -40,8 +40,13 @@ export default function FAQ() {
                 </span>
               </summary>
 
-              <div className={styles["faq__answer"]}>
-                <p>{item.answer}</p>
+              {/* Expand and fade the answer within an animated height track. */}
+              <div className={styles["faq__answer-shell"]}>
+                <div className={styles["faq__answer-inner"]}>
+                  <div className={styles["faq__answer"]}>
+                    <p>{item.answer}</p>
+                  </div>
+                </div>
               </div>
             </details>
           ))}
