@@ -6,6 +6,7 @@ import Link from "next/link";
 import {
   faArrowDownZA,
   faArrowUpAZ,
+  faArrowUpRightFromSquare,
   faBolt,
   faCloudArrowDown,
   faCode,
@@ -167,14 +168,35 @@ export default function Projects({ view }: ProjectsProps) {
             {portfolioContent.projectsSection.caseStudyLabel}
           </a>
         )}
+        {/* Keep external project actions recognizable and accessible as icon links. */}
         {project.liveUrl && (
-          <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
-            {portfolioContent.projectsSection.liveProjectLabel}
+          <a
+            className={styles["projects__icon-link"]}
+            href={project.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={portfolioContent.projectsSection.liveProjectLabel}
+            title={portfolioContent.projectsSection.liveProjectLabel}
+          >
+            <FontAwesomeIcon
+              icon={faArrowUpRightFromSquare}
+              aria-hidden="true"
+            />
           </a>
         )}
         {project.githubUrl && (
-          <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
-            {portfolioContent.projectsSection.sourceCodeLabel}
+          <a
+            className={styles["projects__icon-link"]}
+            href={project.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={portfolioContent.projectsSection.sourceCodeLabel}
+            title={portfolioContent.projectsSection.sourceCodeLabel}
+          >
+            <FontAwesomeIcon
+              icon={faArrowUpRightFromSquare}
+              aria-hidden="true"
+            />
           </a>
         )}
         {!project.caseStudyUrl && !project.liveUrl && !project.githubUrl && (
