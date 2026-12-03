@@ -73,8 +73,10 @@
   line-height: 1.75;
 }
 
-/* Group the Hero actions on a solid surface that adapts to the active theme. */
+/* Keep the buttons centered while extending their theme-aware surface edge to edge. */
 .hero__actions {
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -84,10 +86,22 @@
   max-width: 100%;
   margin: 1.8rem auto 0;
   padding: 0.8rem;
-  border: 1px solid var(--border-subtle);
-  border-radius: 1.25rem;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* Draw the action surface across the full viewport behind the centered buttons. */
+.hero__actions::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 auto 0 50%;
+  width: 100vw;
+  border-block: 1px solid var(--border-subtle);
   background: var(--surface-raised);
   box-shadow: var(--glass-shadow);
+  content: "";
+  transform: translateX(-50%);
 }
 
 .hero__button--primary,
