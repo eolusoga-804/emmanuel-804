@@ -3,7 +3,8 @@
   display: grid;
   width: min(100%, 76rem);
   gap: 1rem;
-  margin: clamp(2rem, 5vw, 3.5rem) auto 0;
+  /* Add clear space above the panels and between them and the Footer. */
+  margin: clamp(2rem, 5vw, 3.5rem) auto clamp(3rem, 8vw, 6rem);
   padding-inline: clamp(1.25rem, 4vw, 2rem);
 }
 
