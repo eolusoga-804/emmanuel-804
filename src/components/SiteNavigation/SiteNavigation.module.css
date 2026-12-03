@@ -53,12 +53,14 @@
   list-style: none;
 }
 
+/* Keep the reduced desktop link list on one line without wrapping. */
 .site-nav__list {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: flex-end;
-  gap: 0.1rem 0.35rem;
+  gap: 0.1rem 0.2rem;
+  white-space: nowrap;
 }
 
 .site-nav__link {

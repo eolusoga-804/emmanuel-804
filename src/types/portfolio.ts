@@ -176,6 +176,11 @@ export type PortfolioContent = {
     panelHeading: string;
     openLabel: string;
     closeLabel: string;
+    // Keep a shorter link set for the single-line desktop navigation.
+    desktopItems: {
+      label: string;
+      href: string;
+    }[];
     items: {
       label: string;
       href: string;

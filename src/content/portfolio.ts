@@ -677,6 +677,15 @@ export const portfolioContent = {
     panelHeading: "Navigation",
     openLabel: "Open navigation menu",
     closeLabel: "Close navigation menu",
+    // Show the most useful destinations in the compact desktop navigation.
+    desktopItems: [
+      { label: "About", href: "/#about" },
+      { label: "Services", href: "/#services" },
+      { label: "Projects", href: "/#projects" },
+      { label: "Career Journey", href: "/#career-journey" },
+      { label: "FAQ", href: "/#faq" },
+      { label: "Contact", href: "/contact" },
+    ],
     items: [
       { label: "About", href: "/#about" },
       { label: "Skills", href: "/#skills" },

@@ -103,7 +103,8 @@ export default function SiteNavigation() {
             aria-label={portfolioContent.navigation.mainLabel}
           >
             <ul className={styles["site-nav__list"]}>
-              {portfolioContent.navigation.items.map((item) => (
+              {/* Use the shorter configured list so desktop links stay on one line. */}
+              {portfolioContent.navigation.desktopItems.map((item) => (
                 <li key={item.href}>
                   <a className={styles["site-nav__link"]} href={item.href}>
                     {item.label}
