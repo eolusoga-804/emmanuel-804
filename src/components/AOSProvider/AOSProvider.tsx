@@ -18,7 +18,9 @@ export default function AOSProvider() {
       AOS.init({
         duration: 400,
         easing: "ease-out-cubic",
-        once: true,
+        // Replay AOS reveals when section headers leave and re-enter the viewport.
+        once: false,
+        mirror: true,
         offset: 80,
         disable: prefersReducedMotion,
       });

@@ -80,6 +80,23 @@ html:not(.aos-ready) [data-aos] {
   transform: none;
 }
 
+/* Pulse section headers continuously while AOS reports them in view. */
+html.aos-ready header[data-aos="zoom-in"].aos-animate {
+  animation: section-header-pulse 2.6s ease-in-out infinite;
+}
+
+/* Keep the heading pulse subtle while repeating. */
+@keyframes section-header-pulse {
+  0%,
+  100% {
+    filter: brightness(1);
+  }
+
+  50% {
+    filter: brightness(1.08);
+  }
+}
+
 body {
   min-width: 320px;
   min-height: 100vh;
