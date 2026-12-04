@@ -99,12 +99,20 @@ export default function Projects({ view }: ProjectsProps) {
     portfolioContent.projectsSection.portfolioRequestMessage,
   )}`;
 
-  // Render a project card consistently in the featured row and full catalog.
-  const renderProjectCard = (project: Project) => (
+  // Render a project card and use its index for Home-only entrance effects.
+  const renderProjectCard = (project: Project, index: number) => (
+    /* Animate Home featured cards in a repeating left, down, right sequence. */
     <article
       className={styles["projects__card"]}
       key={project.title}
       style={{ "--project-hue": getProjectHue(project.title) } as CSSProperties}
+      data-aos={
+        isHomeView
+          ? ["fade-left", "fade-down", "fade-right"][index % 3]
+          : undefined
+      }
+      data-aos-delay={isHomeView ? index * 500 : undefined}
+      suppressHydrationWarning={isHomeView}
     >
       {/* Render an optimized screenshot when available, otherwise keep the browser mockup. */}
       <div className={styles["projects__mockup"]} aria-hidden="true">
