@@ -36,6 +36,9 @@ export default function Hero() {
   const [isDeleting, setIsDeleting] = useState(false);
   const resumeDialogRef = useRef<HTMLDialogElement>(null);
 
+  // Keep the résumé PDF unloaded until the visitor opens its preview.
+  const [isResumePreviewOpen, setIsResumePreviewOpen] = useState(false);
+
   // Animate the title only when the visitor allows motion.
   useEffect(() => {
     if (prefersReducedMotion) return;
@@ -72,6 +75,12 @@ export default function Hero() {
   const visibleTitle = prefersReducedMotion
     ? titles[0]
     : titles[titleIndex].slice(0, visibleCharacters);
+
+  // Open the dialog and load the PDF only after the visitor requests it.
+  function openResumePreview() {
+    setIsResumePreviewOpen(true);
+    resumeDialogRef.current?.showModal();
+  }
 
   return (
     <section
@@ -120,7 +129,7 @@ export default function Hero() {
             <button
               className={styles["hero__button--secondary"]}
               type="button"
-              onClick={() => resumeDialogRef.current?.showModal()}
+              onClick={openResumePreview}
             >
               {portfolioContent.hero.resumePreviewAction}
             </button>
@@ -135,6 +144,8 @@ export default function Hero() {
           ref={resumeDialogRef}
           className={styles["hero__cv-dialog"]}
           aria-labelledby="hero-cv-title"
+          // Unload the PDF again when the preview dialog closes.
+          onClose={() => setIsResumePreviewOpen(false)}
         >
           <header className={styles["hero__cv-header"]}>
             <div>
@@ -175,11 +186,15 @@ export default function Hero() {
             </div>
           </header>
 
-          <iframe
-            className={styles["hero__cv-frame"]}
-            title={`${portfolioContent.hero.cvFrameTitlePrefix} ${portfolioContent.identity.fullName}`}
-            src={portfolioContent.resumePath}
-          />
+          {/* Mount the résumé viewer only while the preview dialog is open. */}
+          {isResumePreviewOpen && (
+            <iframe
+              className={styles["hero__cv-frame"]}
+              title={`${portfolioContent.hero.cvFrameTitlePrefix} ${portfolioContent.identity.fullName}`}
+              src={portfolioContent.resumePath}
+              loading="lazy"
+            />
+          )}
         </dialog>
       </div>
     </section>
