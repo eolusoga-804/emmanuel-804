@@ -90,13 +90,18 @@ export const portfolioContent = {
     },
   ],
 
+  // Separate credential details with a safely escaped em dash.
   certificates: [
-    "Advanced Diploma in Software Engineering (Distinction) — Aptech Computer Education",
-    "Graphic Designing with Adobe Graphic Design Software(s) — Yumarib Concept",
-    "B.Sc. Industrial Mathematics — Applied & Computational Mathematics Option, Second Class Lower Division",
+    "Advanced Diploma in Software Engineering (Distinction) \u2014 Aptech Computer Education",
+    "Graphic Designing with Adobe Graphic Design Software(s) \u2014 Yumarib Concept",
+    "B.Sc. Industrial Mathematics \u2014 Applied & Computational Mathematics Option, Second Class Lower Division",
   ],
 
-  languages: ["English — Professional/Fluent", "Yoruba — Professional/Fluent"],
+  // Keep language proficiency descriptions in the centralized content.
+  languages: [
+    "English \u2014 Professional/Fluent",
+    "Yoruba \u2014 Professional/Fluent",
+  ],
 
   // Keep exactly three groups to match the planned Skills section.
   skillsMarquees: [
