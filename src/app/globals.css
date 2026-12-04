@@ -195,6 +195,60 @@ a {
 }
 
 @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  /* Prepare buttons and button-styled links for a theme-aware hover fill. */
+  :where(
+    button:not(:disabled),
+    [role="button"],
+    a[class*="button"],
+    a[class*="action"],
+    a[class*="portfolio-link"],
+    a[class*="icon-link"]
+  ) {
+    position: relative;
+    isolation: isolate;
+  }
+
+  /* Place the accent fill behind each control's text and icon. */
+  :where(
+    button:not(:disabled),
+    [role="button"],
+    a[class*="button"],
+    a[class*="action"],
+    a[class*="portfolio-link"],
+    a[class*="icon-link"]
+  )::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border-radius: inherit;
+    background: color-mix(in srgb, var(--color-accent) 22%, transparent);
+    content: "";
+    pointer-events: none;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 380ms cubic-bezier(0.2, 0.75, 0.25, 1);
+  }
+
+  /* Fill from left to right on hover or keyboard focus. */
+  :where(
+      button:not(:disabled),
+      [role="button"],
+      a[class*="button"],
+      a[class*="action"],
+      a[class*="portfolio-link"],
+      a[class*="icon-link"]
+    ):hover::before,
+  :where(
+      button:not(:disabled),
+      [role="button"],
+      a[class*="button"],
+      a[class*="action"],
+      a[class*="portfolio-link"],
+      a[class*="icon-link"]
+    ):focus-visible::before {
+    transform: scaleX(1);
+  }
+
   :where(
     a,
     button,
