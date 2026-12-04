@@ -125,18 +125,19 @@
   line-height: 1.5;
 }
 
-/* Identify the field that needs attention without relying on browser popups. */
+/* Keep field errors red in both light and dark themes. */
 .contact__field-error {
   margin: 0;
-  color: var(--color-secondary);
+  color: #d62828;
   font-size: 0.84rem;
   line-height: 1.45;
 }
 
+/* Mark invalid controls with the same theme-independent red. */
 .contact__input[aria-invalid="true"],
 .contact__textarea[aria-invalid="true"] {
-  border-color: var(--color-secondary);
-  box-shadow: 0 0 0 2px var(--ambient-glow);
+  border-color: #d62828;
+  box-shadow: 0 0 0 2px rgb(214 40 40 / 22%);
 }
 
 .contact__details {
@@ -224,11 +225,6 @@
   color: var(--text-primary);
   box-shadow: var(--glass-shadow);
   animation: contact-alert-enter 260ms ease-out both;
-}
-
-/* Tint invalid feedback with the active theme's secondary color. */
-.contact__alert--error {
-  border-color: var(--color-secondary);
 }
 
 /* Keep successful email-draft feedback visually distinct. */

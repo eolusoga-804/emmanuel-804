@@ -210,8 +210,6 @@ export type PortfolioContent = {
       };
       // Define accessible titles and controls for the custom form alert.
       popup: {
-        errorTitle: string;
-        errorMessage: string;
         successTitle: string;
         dismissLabel: string;
       };

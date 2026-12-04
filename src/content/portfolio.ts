@@ -698,8 +698,6 @@ export const portfolioContent = {
       },
       // Provide clear feedback in the custom validation and success alert.
       popup: {
-        errorTitle: "Please check your project details.",
-        errorMessage: "Correct the highlighted fields before continuing.",
         successTitle: "Your project email is ready.",
         dismissLabel: "Dismiss message",
       },

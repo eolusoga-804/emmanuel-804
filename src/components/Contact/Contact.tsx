@@ -7,8 +7,9 @@ import styles from "./Contact.module.css";
 type FieldName = "name" | "email" | "service" | "message";
 type FieldErrors = Partial<Record<FieldName, string>>;
 
+// Keep the floating status message for successful email drafts only.
 type FormNotice = {
-  tone: "error" | "success";
+  tone: "success";
 };
 
 export default function Contact() {
@@ -124,9 +125,8 @@ export default function Contact() {
     ).find((field) => nextErrors[field]);
 
     if (firstInvalidField) {
-      // Focus the first invalid input and announce the validation alert.
+      // Focus the first invalid field; its inline message explains the error.
       document.getElementById(`contact-${firstInvalidField}`)?.focus();
-      setFormNotice({ tone: "error" });
       return;
     }
 
@@ -393,28 +393,20 @@ export default function Contact() {
           </aside>
         </div>
 
-        {/* Announce custom validation or email-draft feedback in a floating alert. */}
+        {/* Announce successful email-draft feedback without an error popup. */}
         {formNotice && (
           <aside
-            className={`${styles["contact__alert"]} ${
-              formNotice.tone === "error"
-                ? styles["contact__alert--error"]
-                : styles["contact__alert--success"]
-            }`}
-            role={formNotice.tone === "error" ? "alert" : "status"}
-            aria-live={formNotice.tone === "error" ? "assertive" : "polite"}
+            className={`${styles["contact__alert"]} ${styles["contact__alert--success"]}`}
+            role="status"
+            aria-live="polite"
             aria-atomic="true"
           >
             <div>
               <h3 className={styles["contact__alert-title"]}>
-                {formNotice.tone === "error"
-                  ? contactPage.form.popup.errorTitle
-                  : contactPage.form.popup.successTitle}
+                {contactPage.form.popup.successTitle}
               </h3>
               <p className={styles["contact__alert-message"]}>
-                {formNotice.tone === "error"
-                  ? contactPage.form.popup.errorMessage
-                  : contactPage.form.notice}
+                {contactPage.form.notice}
               </p>
             </div>
             <button
