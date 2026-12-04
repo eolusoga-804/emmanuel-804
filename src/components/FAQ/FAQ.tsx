@@ -27,12 +27,16 @@ export default function FAQ() {
         </header>
 
         <div className={styles["faq__list"]}>
-          {portfolioContent.faqs.map((item) => (
+          {portfolioContent.faqs.map((item, index) => (
             <details
               className={styles["faq__item"]}
               key={item.question}
               name={portfolioContent.faqSection.accordionName}
+              data-aos="fade-up"
+              data-aos-delay={index * 500}
+              suppressHydrationWarning
             >
+              {/* Reveal each FAQ item with a 500 ms stagger as it enters view. */}
               <summary className={styles["faq__question"]}>
                 <span>{item.question}</span>
                 <span className={styles["faq__toggle"]} aria-hidden="true">
