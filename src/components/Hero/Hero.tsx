@@ -36,7 +36,7 @@ export default function Hero() {
   const [isDeleting, setIsDeleting] = useState(false);
   const resumeDialogRef = useRef<HTMLDialogElement>(null);
 
-  // Keep the résumé PDF unloaded until the visitor opens its preview.
+  // Keep the resume PDF unloaded until the visitor opens its preview.
   const [isResumePreviewOpen, setIsResumePreviewOpen] = useState(false);
 
   // Animate the title only when the visitor allows motion.
@@ -95,7 +95,7 @@ export default function Hero() {
             aria-hidden="true"
           />
           {portfolioContent.hero.availabilityPrefix}{" "}
-          {portfolioContent.identity.availability.join(" · ")}
+          {portfolioContent.identity.availability.join(" \u00B7 ")}
         </p>
 
         <h1 className={styles["hero__title"]} id="hero-title">
@@ -140,11 +140,11 @@ export default function Hero() {
           </a>
         </div>
 
+        {/* Unload the PDF when the preview dialog closes. */}
         <dialog
           ref={resumeDialogRef}
           className={styles["hero__cv-dialog"]}
           aria-labelledby="hero-cv-title"
-          // Unload the PDF again when the preview dialog closes.
           onClose={() => setIsResumePreviewOpen(false)}
         >
           <header className={styles["hero__cv-header"]}>
@@ -186,7 +186,7 @@ export default function Hero() {
             </div>
           </header>
 
-          {/* Mount the résumé viewer only while the preview dialog is open. */}
+          {/* Mount the resume viewer only while the preview dialog is open. */}
           {isResumePreviewOpen && (
             <iframe
               className={styles["hero__cv-frame"]}
