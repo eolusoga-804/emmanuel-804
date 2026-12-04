@@ -15,7 +15,8 @@ export default function NotFoundPage() {
       >
         {/* Identify the missing route and explain how to continue. */}
         <p className={styles["not-found__eyebrow"]}>
-          <span aria-hidden="true">✳</span>{" "}
+          {/* Render the decorative spark with an explicit Unicode escape. */}
+          <span aria-hidden="true">{"\u2733"}</span>{" "}
           {portfolioContent.notFoundPage.eyebrow}
         </p>
 
