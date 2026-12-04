@@ -83,6 +83,8 @@
 
 .about__carousel {
   margin-top: 1.5rem;
+  /* Fade the carousel in from the right after the one-second entrance delay. */
+  animation: about-carousel-fade-in 850ms ease-out 1s both;
 }
 
 .about__slide {
@@ -107,6 +109,19 @@
     opacity: 1;
     filter: blur(0);
     transform: translateX(0) scale(1);
+  }
+}
+
+/* Bring the carousel into place from the right as it fades in. */
+@keyframes about-carousel-fade-in {
+  from {
+    opacity: 0;
+    transform: translateX(1.5rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
   }
 }
 
@@ -239,6 +254,7 @@
 /* Remove carousel motion for visitors who request reduced motion. */
 @media (prefers-reduced-motion: reduce) {
   .about__portrait,
+  .about__carousel,
   .about__slide,
   .about__arrow,
   .about__indicator {
