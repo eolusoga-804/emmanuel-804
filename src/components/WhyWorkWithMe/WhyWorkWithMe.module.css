@@ -62,19 +62,38 @@
     radial-gradient(circle at 100% 0%, var(--ambient-glow), transparent 52%),
     var(--surface-raised);
   box-shadow: var(--glass-shadow);
+  position: relative;
 }
 
-/* Color each card edge using the site's theme-aware ambient palette. */
-.why-work__card:nth-child(3n + 1) {
-  border-top-color: var(--orb-color-1);
+/* Give each of the six strength cards its own theme-aware neon accent. */
+.why-work__card:nth-child(6n + 1) {
+  --why-work-accent: var(--orb-color-1);
+  border-top-color: var(--why-work-accent);
 }
 
-.why-work__card:nth-child(3n + 2) {
-  border-top-color: var(--orb-color-2);
+.why-work__card:nth-child(6n + 2) {
+  --why-work-accent: var(--orb-color-2);
+  border-top-color: var(--why-work-accent);
 }
 
-.why-work__card:nth-child(3n) {
-  border-top-color: var(--orb-color-3);
+.why-work__card:nth-child(6n + 3) {
+  --why-work-accent: var(--orb-color-3);
+  border-top-color: var(--why-work-accent);
+}
+
+.why-work__card:nth-child(6n + 4) {
+  --why-work-accent: var(--orb-color-4);
+  border-top-color: var(--why-work-accent);
+}
+
+.why-work__card:nth-child(6n + 5) {
+  --why-work-accent: var(--orb-color-5);
+  border-top-color: var(--why-work-accent);
+}
+
+.why-work__card:nth-child(6n) {
+  --why-work-accent: var(--orb-color-6);
+  border-top-color: var(--why-work-accent);
 }
 
 /* Lay out the clickable title, number, and expand indicator. */
@@ -212,6 +231,39 @@
 
   .why-work__description {
     padding: 0 1rem 1.2rem 4.2rem;
+  }
+}
+
+/* Reveal a glowing accent bar only on wider screens with a pointer. */
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .why-work__card::before {
+    position: absolute;
+    z-index: 0;
+    inset-block: 0;
+    left: 0;
+    width: 0.32rem;
+    border-radius: inherit;
+    background: var(--why-work-accent);
+    box-shadow: 0 0 1.2rem
+      color-mix(in srgb, var(--why-work-accent) 82%, transparent);
+    content: "";
+    pointer-events: none;
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 480ms cubic-bezier(0.2, 0.75, 0.25, 1);
+  }
+
+  /* Fill the accent bar on pointer hover or keyboard focus. */
+  .why-work__card:hover::before,
+  .why-work__card:focus-within::before {
+    transform: scaleY(1);
+  }
+
+  /* Keep card content above the decorative accent bar. */
+  .why-work__summary,
+  .why-work__description-shell {
+    position: relative;
+    z-index: 1;
   }
 }
 
