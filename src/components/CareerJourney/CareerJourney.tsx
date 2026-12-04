@@ -34,6 +34,9 @@ export default function CareerJourney() {
             <li
               className={styles["career-journey__entry"]}
               key={`${entry.period}-${entry.title}`}
+              data-aos={index % 2 === 0 ? "fade-left" : "fade-right"}
+              data-aos-delay={index * 1500}
+              suppressHydrationWarning
             >
               <article className={styles["career-journey__card"]}>
                 <p className={styles["career-journey__period"]}>
