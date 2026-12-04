@@ -119,7 +119,8 @@ export default function Footer() {
 
           {/* Keep the copyright line visible when the mobile message is closed. */}
           <p className={styles["footer__copyright"]}>
-            © {year ? `${year} ` : ""}
+            {/* Render the copyright symbol with an explicit Unicode escape. */}
+            {"\u00A9"} {year ? `${year} ` : ""}
             {portfolioContent.identity.fullName}
           </p>
         </div>
