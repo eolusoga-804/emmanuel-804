@@ -246,23 +246,6 @@
   animation: ornament-pulse var(--background-duration-13s) ease-in-out infinite;
 }
 
-.background-effects__cursor-glow {
-  position: absolute;
-  top: var(--pointer-y, -400px);
-  left: var(--pointer-x, -400px);
-  width: 22rem;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  opacity: 0;
-  background: radial-gradient(circle, var(--ambient-glow) 0, transparent 68%);
-  transform: translate(-50%, -50%);
-  transition: opacity 100ms ease;
-}
-
-.background-effects__cursor-glow[data-active="true"] {
-  opacity: 1;
-}
-
 @keyframes grid-drift {
   to {
     background-position:

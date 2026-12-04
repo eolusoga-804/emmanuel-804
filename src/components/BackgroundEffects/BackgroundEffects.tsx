@@ -1,9 +1,8 @@
-"use client";
-
-import { useEffect, useRef } from "react";
 import { portfolioContent } from "@/content/portfolio";
+import PointerGlow from "@/components/PointerGlow/PointerGlow";
 import styles from "./BackgroundEffects.module.css";
 
+// Keep orb styles statically referenced so CSS Modules can include them.
 const orbClasses = [
   styles["background-effects__orb--one"],
   styles["background-effects__orb--two"],
@@ -14,6 +13,7 @@ const orbClasses = [
   styles["background-effects__orb--seven"],
 ];
 
+// Give each decorative ornament its own configured animation class.
 const ornamentClasses = [
   styles["background-effects__ornament--one"],
   styles["background-effects__ornament--two"],
@@ -26,73 +26,21 @@ const ornamentClasses = [
   styles["background-effects__ornament--nine"],
   styles["background-effects__ornament--ten"],
   styles["background-effects__ornament--eleven"],
-  // Assign separate animation classes to the additional background ornaments.
   styles["background-effects__ornament--twelve"],
   styles["background-effects__ornament--thirteen"],
   styles["background-effects__ornament--fourteen"],
   styles["background-effects__ornament--fifteen"],
 ];
 
+// Render CSS-animated background artwork as a Server Component.
 export default function BackgroundEffects() {
-  const pointerGlowRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const glow = pointerGlowRef.current;
-    if (!glow) return;
-
-    const viewport = window.matchMedia(
-      "(min-width: 1024px) and (pointer: fine)",
-    );
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-    let frameId = 0;
-    let pointerX = 0;
-    let pointerY = 0;
-
-    const handlePointerMove = (event: PointerEvent) => {
-      if (
-        !viewport.matches ||
-        reducedMotion.matches ||
-        event.pointerType === "touch"
-      ) {
-        return;
-      }
-
-      pointerX = event.clientX;
-      pointerY = event.clientY;
-
-      if (frameId) return;
-
-      frameId = window.requestAnimationFrame(() => {
-        glow.style.setProperty("--pointer-x", `${pointerX}px`);
-        glow.style.setProperty("--pointer-y", `${pointerY}px`);
-        glow.dataset.active = "true";
-        frameId = 0;
-      });
-    };
-
-    const handlePointerLeave = () => {
-      glow.dataset.active = "false";
-    };
-
-    window.addEventListener("pointermove", handlePointerMove, {
-      passive: true,
-    });
-    window.addEventListener("pointerleave", handlePointerLeave);
-
-    return () => {
-      window.removeEventListener("pointermove", handlePointerMove);
-      window.removeEventListener("pointerleave", handlePointerLeave);
-      if (frameId) window.cancelAnimationFrame(frameId);
-    };
-  }, []);
-
   return (
     <div className={styles["background-effects"]} aria-hidden="true">
       <div className={styles["background-effects__grid"]} />
-      {/* Overlay a second theme-aware dot grid for added background depth. */}
+      {/* Add the second theme-aware dot-grid layer. */}
       <div className={styles["background-effects__grid--secondary"]} />
 
+      {/* Render the seven independently animated ambient orbs. */}
       <div className={styles["background-effects__orbs"]}>
         {orbClasses.map((className, index) => (
           <span
@@ -102,6 +50,7 @@ export default function BackgroundEffects() {
         ))}
       </div>
 
+      {/* Render the configured animated background ornaments. */}
       <div className={styles["background-effects__ornaments"]}>
         {portfolioContent.backgroundEffects.ornamentSymbols.map(
           (ornament, index) => (
@@ -115,11 +64,8 @@ export default function BackgroundEffects() {
         )}
       </div>
 
-      <div
-        ref={pointerGlowRef}
-        className={styles["background-effects__cursor-glow"]}
-        data-active="false"
-      />
+      {/* Isolate pointer tracking inside its small client component. */}
+      <PointerGlow />
     </div>
   );
 }

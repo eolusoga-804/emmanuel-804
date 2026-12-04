@@ -1,0 +1,18 @@
+/* Position the ambient glow at the most recent eligible pointer location. */
+.pointer-glow {
+  position: absolute;
+  top: var(--pointer-y, -400px);
+  left: var(--pointer-x, -400px);
+  width: 22rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  opacity: 0;
+  background: radial-gradient(circle, var(--ambient-glow) 0, transparent 68%);
+  transform: translate(-50%, -50%);
+  transition: opacity 100ms ease;
+}
+
+/* Reveal the glow after the pointer position has been recorded. */
+.pointer-glow[data-active="true"] {
+  opacity: 1;
+}
