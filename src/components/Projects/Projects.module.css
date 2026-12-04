@@ -126,6 +126,16 @@
   justify-self: start;
 }
 
+/* Give pointer and keyboard users the same theme-aware sort-button feedback. */
+.projects__sort-button:hover,
+.projects__sort-button:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--color-secondary);
+  background: var(--color-secondary);
+  color: #fff;
+  box-shadow: 0 8px 24px var(--ambient-glow);
+}
+
 /* Give an empty filter result a clear, centered status message. */
 .projects__empty {
   margin: 0;
