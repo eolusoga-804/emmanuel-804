@@ -30,8 +30,15 @@ export default function Workflow() {
         </header>
 
         <ol className={styles["workflow__list"]}>
-          {portfolioContent.workflow.map((step) => (
-            <li className={styles["workflow__item"]} key={step.number}>
+          {portfolioContent.workflow.map((step, index) => (
+            <li
+              className={styles["workflow__item"]}
+              key={step.number}
+              data-aos={index % 2 === 0 ? "fade-left" : "fade-right"}
+              data-aos-delay={index * 500}
+              suppressHydrationWarning
+            >
+              {/* Reveal Workflow items from alternating sides as they enter view. */}
               <article className={styles["workflow__card"]}>
                 <h3 className={styles["workflow__step-title"]}>{step.title}</h3>
                 <p className={styles["workflow__description"]}>
