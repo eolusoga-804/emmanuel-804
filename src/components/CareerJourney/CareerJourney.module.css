@@ -189,13 +189,19 @@
     }
   }
 
-  /* Highlight the active timeline card by changing only its border color. */
+  /* Tint the active card while retaining its transparent resting state. */
   @keyframes career-card-highlight {
     from {
+      background-color: transparent;
       border-color: var(--border-subtle);
     }
 
     to {
+      background-color: color-mix(
+        in srgb,
+        var(--color-accent) 10%,
+        transparent
+      );
       border-color: var(--color-accent);
     }
   }
