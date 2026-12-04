@@ -54,7 +54,14 @@ export default function Services() {
 
         <div className={styles["services__grid"]}>
           {portfolioContent.services.map((service, index) => (
-            <article className={styles["services__card"]} key={service.title}>
+            // {/* Reveal service cards with a 500 ms stagger as they enter view. */}
+            <article
+              className={styles["services__card"]}
+              key={service.title}
+              data-aos="zoom-in"
+              data-aos-delay={index * 500}
+              suppressHydrationWarning
+            >
               {/* Keep the animated service symbols decorative for screen readers. */}
               <div className={styles["services__artifacts"]} aria-hidden="true">
                 {serviceArtifacts[service.title].map((icon, iconIndex) => (
