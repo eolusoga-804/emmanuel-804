@@ -69,10 +69,14 @@ export default function WhyWorkWithMe() {
             const isExpanded = isTabletLayout || activeIndex === index;
 
             return (
+              // {/* Reveal each strength card with a 500 ms stagger as it enters view. */}
               <details
                 className={styles["why-work__card"]}
                 key={strength.title}
                 open={isExpanded}
+                data-aos="fade-up"
+                data-aos-delay={index * 500}
+                suppressHydrationWarning
               >
                 {/* Use a native summary so the accordion works with keyboard input. */}
                 <summary
