@@ -184,8 +184,9 @@ export const portfolioContent = {
     },
     {
       title: "Graphic Design",
+      // Keep the timeline summary brief while retaining its main responsibilities.
       description:
-        "Create digital and print materials using typography, color, layout, and composition.",
+        "Created print and digital campaign materials, website assets, and brand visuals while collaborating with senior designers and applying feedback.",
     },
   ],
 
@@ -533,8 +534,9 @@ export const portfolioContent = {
       period: "Ongoing",
       title: "Learning and Growing",
       organization: "Independent professional development",
+      // Summarize ongoing development in one concise sentence.
       description:
-        "Continuing to develop practical skills across frontend development, UI/UX design, and graphic design through hands-on learning and project work.",
+        "Building frontend, UI/UX, and graphic design skills through hands-on learning and project work.",
     },
   ],
 
