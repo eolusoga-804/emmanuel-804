@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { portfolioContent } from "@/content/portfolio";
+import { faBars, faXmark } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import styles from "./SiteNavigation.module.css";
 
 export default function SiteNavigation() {
@@ -127,7 +129,11 @@ export default function SiteNavigation() {
             aria-controls="site-navigation-panel"
             onClick={() => setIsPanelOpen((open) => !open)}
           >
-            <span aria-hidden="true">{isPanelOpen ? "×" : "☰"}</span>
+            {/* Show a solid icon for the current menu state. */}
+            <FontAwesomeIcon
+              icon={isPanelOpen ? faXmark : faBars}
+              aria-hidden="true"
+            />
           </button>
         </div>
       </header>
@@ -150,7 +156,8 @@ export default function SiteNavigation() {
                 aria-label={portfolioContent.navigation.closeLabel}
                 onClick={closePanel}
               >
-                ×
+                {/* Use the same close icon inside the open navigation panel. */}
+                <FontAwesomeIcon icon={faXmark} aria-hidden="true" />
               </button>
             </div>
 
