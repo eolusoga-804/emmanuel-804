@@ -124,6 +124,20 @@
   white-space: nowrap;
 }
 
+/* Color and size the icon that identifies each skill in the marquee. */
+.skills__icon {
+  width: 0.95rem;
+  height: 0.95rem;
+  color: var(--color-secondary);
+}
+
+/* Keep icon and label aligned as one compact, readable skill pill. */
+.skills__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
 @keyframes skills-marquee {
   to {
     transform: translateX(-50%);
