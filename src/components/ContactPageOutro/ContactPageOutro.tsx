@@ -1,5 +1,6 @@
 import {
   faArrowTrendUp,
+  faArrowUpRightFromSquare,
   faShapes,
   faStar,
 } from "@fortawesome/free-solid-svg-icons";
@@ -18,9 +19,9 @@ export default function ContactPageOutro() {
       aria-labelledby="contact-outro-title"
     >
       <div className={styles["outro__panel"]}>
-        {/* Preserve the existing top-right animated spark. */}
+        {/* Render the animated top-right spark with a consistent icon. */}
         <span className={styles["outro__spark"]} aria-hidden="true">
-          ✳
+          <FontAwesomeIcon icon={faStar} />
         </span>
 
         {/* Add the requested top-left ornament. */}
@@ -63,7 +64,7 @@ export default function ContactPageOutro() {
           href={`mailto:${contact.email}?subject=${subject}`}
         >
           {contactOutro.actionLabel}
-          <span aria-hidden="true">↗</span>
+          <FontAwesomeIcon icon={faArrowUpRightFromSquare} aria-hidden="true" />
         </a>
       </div>
     </section>

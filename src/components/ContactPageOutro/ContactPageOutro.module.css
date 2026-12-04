@@ -34,8 +34,6 @@
   display: grid;
   place-items: center;
   color: var(--color-accent);
-  font-size: clamp(3rem, 8vw, 4.5rem);
-  line-height: 1;
   animation: outro-spark 1.25s ease-in-out infinite alternate;
 }
 
