@@ -36,10 +36,11 @@
   padding: clamp(1.5rem, 6vw, 4rem);
   border: 1px solid var(--border-subtle);
   border-radius: 1.5rem;
-  background: color-mix(in srgb, var(--surface-raised) 74%, transparent);
   box-shadow: var(--glass-shadow);
   text-align: center;
-  backdrop-filter: blur(22px) saturate(1.2);
+  /* Keep the panel highly transparent while blurring the page behind it for legibility. */
+  background: color-mix(in srgb, var(--surface-raised) 12%, transparent);
+  backdrop-filter: blur(32px) saturate(1.3);
 }
 
 /* Retain watermark visibility without overpowering the dark-theme panel. */

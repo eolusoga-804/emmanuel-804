@@ -893,8 +893,9 @@ export const portfolioContent = {
 
   notFoundPage: {
     watermark: "404",
-    eyebrow: "Route not found",
-    codeLabel: "404 error",
+    // Keep the route message uppercase and make the error code emphatic.
+    eyebrow: "THIS ROUTE DOESN'T EXIST",
+    codeLabel: "404 error!",
     title: "We couldn’t find that page.",
     message:
       "The address may be incorrect, or the page may have moved. Choose somewhere below to get back on track.",
