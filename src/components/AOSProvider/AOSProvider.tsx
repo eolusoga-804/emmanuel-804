@@ -6,15 +6,18 @@ export default function AOSProvider() {
   useEffect(() => {
     let isMounted = true;
 
-    // Load AOS on the client and respect the visitor's motion preference.
+    // Load AOS only when the visitor allows motion.
     async function initializeAOS() {
-      const { default: AOS } = await import("aos");
-
-      if (!isMounted) return;
-
       const prefersReducedMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)",
       ).matches;
+
+      // Leave animated elements visible without downloading AOS.
+      if (prefersReducedMotion) return;
+
+      const { default: AOS } = await import("aos");
+
+      if (!isMounted) return;
 
       AOS.init({
         duration: 400,
@@ -23,7 +26,7 @@ export default function AOSProvider() {
         once: false,
         mirror: true,
         offset: 80,
-        disable: prefersReducedMotion,
+        disable: false,
       });
 
       // Mark the document once AOS has been initialized.
