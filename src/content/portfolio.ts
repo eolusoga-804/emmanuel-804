@@ -803,7 +803,8 @@ export const portfolioContent = {
     title: "Projects",
     intro: "A selection of projects from my portfolio.",
     previewUnavailableLabel: "Visual preview not supplied",
-    featuredLabel: "Featured",
+    // Use the full label consistently on every featured project card.
+    featuredLabel: "Featured Project",
     verificationLabel: "Details to confirm",
     technologyUnavailableLabel: "Technology details not provided",
     caseStudyLabel: "Case study",
