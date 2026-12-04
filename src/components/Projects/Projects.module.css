@@ -102,6 +102,12 @@
   cursor: pointer;
   font-size: 0.82rem;
   font-weight: 600;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease;
 }
 
 /* Highlight the active technology filter. */
@@ -109,6 +115,16 @@
   border-color: var(--color-secondary);
   background: var(--color-secondary);
   color: #fff;
+}
+
+/* Give pointer and keyboard users the same visible filter-button feedback. */
+.projects__filter-button:hover,
+.projects__filter-button:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--color-secondary);
+  background: var(--color-secondary);
+  color: #fff;
+  box-shadow: 0 8px 24px var(--ambient-glow);
 }
 
 /* Set the sort action number apart from its icon and changing label. */
@@ -425,12 +441,18 @@
 
 @media (prefers-reduced-motion: reduce) {
   .projects__card,
-  .projects__portfolio-link {
+  .projects__portfolio-link,
+  .projects__filter-button {
     transition: none;
   }
 
   .projects__card:hover,
   .projects__portfolio-link:hover {
+    transform: none;
+  }
+
+  .projects__filter-button:hover,
+  .projects__filter-button:focus-visible {
     transform: none;
   }
 }
