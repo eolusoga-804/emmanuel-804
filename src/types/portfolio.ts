@@ -305,6 +305,8 @@ export type PortfolioContent = {
     sortAscendingLabel: string;
     sortDescendingLabel: string;
     emptyFilterMessage: string;
+    // Store the visible number shown beside the catalog sort action.
+    sortControlNumber: string;
   };
   // Define the two closing panels on the dedicated Projects page.
   projectsPagePanels: {

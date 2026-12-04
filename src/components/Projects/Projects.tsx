@@ -328,6 +328,13 @@ export default function Projects({ view }: ProjectsProps) {
                     )
                   }
                 >
+                  {/* Show the configured number without adding noise to the accessible label. */}
+                  <span
+                    className={styles["projects__sort-number"]}
+                    aria-hidden="true"
+                  >
+                    {portfolioContent.projectsSection.sortControlNumber}
+                  </span>
                   <FontAwesomeIcon
                     icon={
                       sortDirection === "ascending"

@@ -802,6 +802,8 @@ export const portfolioContent = {
     sortAscendingLabel: "Sort A to Z",
     sortDescendingLabel: "Sort Z to A",
     emptyFilterMessage: "No projects use this technology yet.",
+    // Number the catalog sort control for a clearer visual hierarchy.
+    sortControlNumber: "01",
   },
 
   // Keep the project page's contact and resume panel copy in portfolio content.
