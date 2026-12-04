@@ -11,14 +11,11 @@ import {
   faFont,
   faSwatchbook,
   faShapes,
-  faServer,
-  faLaptopCode,
   faUniversalAccess,
   faGaugeHigh,
   faMobileScreenButton,
   faGlobe,
   faWandMagicSparkles,
-  faDiagramProject,
   faObjectGroup,
 } from "@fortawesome/free-solid-svg-icons";
 import {

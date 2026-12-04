@@ -1,5 +1,6 @@
 .contact-page {
   width: 100%;
   min-height: 100svh;
-  padding-top: 1rem;
+  /* Add breathing room below the fixed navigation before the section padding begins. */
+  padding-top: 3rem;
 }
