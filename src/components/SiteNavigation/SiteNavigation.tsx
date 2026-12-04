@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { portfolioContent } from "@/content/portfolio";
 import { faBars, faXmark } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import Link from "next/link";
 import styles from "./SiteNavigation.module.css";
 
 export default function SiteNavigation() {
@@ -95,14 +96,14 @@ export default function SiteNavigation() {
             isScrolled ? styles["site-nav__bar--compact"] : ""
           }`}
         >
-          <a
+          {/* Use client-side navigation to preserve the saved theme across route changes. */}
+          <Link
             className={styles["site-nav__brand"]}
             href={portfolioContent.navigation.brandHref}
             onClick={closePanel}
           >
             {portfolioContent.identity.displayName.toUpperCase()}
-          </a>
-
+          </Link>
           <nav
             className={styles["site-nav__desktop"]}
             aria-label={portfolioContent.navigation.mainLabel}
@@ -111,9 +112,10 @@ export default function SiteNavigation() {
               {/* Use the shorter configured list so desktop links stay on one line. */}
               {portfolioContent.navigation.desktopItems.map((item) => (
                 <li key={item.href}>
-                  <a className={styles["site-nav__link"]} href={item.href}>
+                  {/* Keep section and page navigation in the existing themed document. */}
+                  <Link className={styles["site-nav__link"]} href={item.href}>
                     {item.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -169,14 +171,15 @@ export default function SiteNavigation() {
                 {/* Focus the first navigation destination when the panel opens. */}
                 {portfolioContent.navigation.items.map((item, index) => (
                   <li key={item.href}>
-                    <a
+                    {/* Keep mobile navigation client-side while closing the panel on selection. */}
+                    <Link
                       ref={index === 0 ? firstPanelLinkRef : undefined}
                       className={styles["site-nav__panel-link"]}
                       href={item.href}
                       onClick={closePanel}
                     >
                       {item.label}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>
