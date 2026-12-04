@@ -94,6 +94,8 @@
   border: 0;
   background: transparent;
   box-shadow: none;
+  /* Fade the complete action row up after the one-second entrance delay. */
+  animation: hero-actions-fade-up 800ms ease-out 1s both;
 }
 
 /* Draw the action surface across the full viewport behind the centered buttons. */
@@ -266,6 +268,19 @@
   }
 }
 
+/* Move the action row into place as it fades into view. */
+@keyframes hero-actions-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @media (max-width: 520px) {
   .hero {
     padding-top: 7rem;
@@ -299,6 +314,11 @@
 
   /* Show the summary immediately when reduced motion is requested. */
   .hero__summary {
+    animation: none;
+  }
+
+  /* Show the Hero actions immediately when reduced motion is requested. */
+  .hero__actions {
     animation: none;
   }
 }
