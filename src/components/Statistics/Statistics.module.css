@@ -52,11 +52,11 @@
   box-shadow: var(--glass-shadow);
 }
 
-/* Center the animated number independently of the card's supporting copy. */
+/* Center the statistic number without centering its label or context. */
 .statistics__value {
   display: block;
   width: fit-content;
-  justify-self: center;
+  margin-inline: auto;
   color: var(--color-secondary);
   font-family: var(--font-poppins), Arial, sans-serif;
   font-size: clamp(2rem, 5vw, 3.5rem);
