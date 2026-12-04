@@ -142,10 +142,6 @@ export default function Projects({ view }: ProjectsProps) {
         </p>
       )}
 
-      <p className={styles["projects__preview-note"]}>
-        {portfolioContent.projectsSection.previewUnavailableLabel}
-      </p>
-
       {/* Mark projects selected for featured areas and verification follow-up. */}
       <div className={styles["projects__badges"]}>
         {project.featured && (
