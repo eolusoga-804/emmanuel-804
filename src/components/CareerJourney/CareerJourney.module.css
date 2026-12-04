@@ -183,13 +183,6 @@
     animation-range: entry 30% cover 60%;
   }
 
-  /* Keep the timeline card borders in view without animating a solid fill. */
-  .career-journey__card {
-    animation: career-card-highlight linear both;
-    animation-timeline: --career-entry;
-    animation-range: entry 30% cover 60%;
-  }
-
   @keyframes career-path-draw {
     to {
       transform: translateX(-50%) scaleY(1);
