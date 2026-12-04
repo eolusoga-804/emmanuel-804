@@ -94,12 +94,15 @@ export default function About() {
         </figure>
 
         <div className={styles["about__content"]}>
-          <p className={styles["about__eyebrow"]}>
-            {portfolioContent.aboutSection.eyebrow}
-          </p>
-          <h2 className={styles["about__title"]} id="about-title">
-            {portfolioContent.aboutSection.title}
-          </h2>
+          {/* Animate the About section heading with the shared zoom-in treatment. */}
+          <header data-aos="zoom-in" suppressHydrationWarning>
+            <p className={styles["about__eyebrow"]}>
+              {portfolioContent.aboutSection.eyebrow}
+            </p>
+            <h2 className={styles["about__title"]} id="about-title">
+              {portfolioContent.aboutSection.title}
+            </h2>
+          </header>
 
           <div
             className={styles["about__carousel"]}
