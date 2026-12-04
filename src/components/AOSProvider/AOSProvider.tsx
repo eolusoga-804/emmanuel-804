@@ -6,6 +6,7 @@ export default function AOSProvider() {
   useEffect(() => {
     let isMounted = true;
 
+    // Load AOS on the client and respect the visitor's motion preference.
     async function initializeAOS() {
       const { default: AOS } = await import("aos");
 
@@ -18,24 +19,26 @@ export default function AOSProvider() {
       AOS.init({
         duration: 400,
         easing: "ease-out-cubic",
-        // Replay AOS reveals when section headers leave and re-enter the viewport.
+        // Replay AOS reveals when section headers leave and re-enter view.
         once: false,
         mirror: true,
         offset: 80,
         disable: prefersReducedMotion,
       });
 
+      // Mark the document once AOS has been initialized.
       document.documentElement.classList.add("aos-ready");
     }
 
     void initializeAOS();
 
+    // Prevent AOS from updating the document after this provider unmounts.
     return () => {
       isMounted = false;
     };
   }, []);
 
-  // Animate buttons while visible and include controls added by later renders.
+  // Animate visible controls without changing server-rendered HTML attributes.
   useEffect(() => {
     if (!("IntersectionObserver" in window)) return;
 
@@ -48,35 +51,85 @@ export default function AOSProvider() {
       'a[class*="icon-link"]',
     ].join(", ");
 
-    // Add or remove the motion class as each control enters or leaves view.
+    // Track active animations and currently observed controls for cleanup.
+    const activeAnimations = new Map<HTMLElement, Animation>();
+    const observedControls = new Set<HTMLElement>();
+    const motionPreference = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    );
+
+    // Start the bounce and shake loop while a control is visible.
+    const startAnimation = (control: HTMLElement) => {
+      if (
+        motionPreference.matches ||
+        activeAnimations.has(control) ||
+        typeof control.animate !== "function"
+      ) {
+        return;
+      }
+
+      const animation = control.animate(
+        [
+          { translate: "0 0", offset: 0 },
+          { translate: "0 0", offset: 0.82 },
+          { translate: "0 -2px", offset: 0.85 },
+          { translate: "-1px -4px", offset: 0.88 },
+          { translate: "1px -2px", offset: 0.91 },
+          { translate: "-1px -1px", offset: 0.94 },
+          { translate: "1px 0", offset: 0.97 },
+          { translate: "0 0", offset: 1 },
+        ],
+        {
+          duration: 3600,
+          iterations: Infinity,
+          easing: "ease-in-out",
+        },
+      );
+
+      activeAnimations.set(control, animation);
+    };
+
+    // Stop the motion loop when a control leaves view or motion is reduced.
+    const stopAnimation = (control: HTMLElement) => {
+      activeAnimations.get(control)?.cancel();
+      activeAnimations.delete(control);
+    };
+
+    // Start or stop each control's animation as its visibility changes.
     const buttonObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           const control = entry.target as HTMLElement;
-          control.classList.toggle(
-            "button-motion-in-view",
-            entry.isIntersecting,
-          );
+
+          if (entry.isIntersecting) {
+            startAnimation(control);
+          } else {
+            stopAnimation(control);
+          }
         });
       },
       { threshold: 0.15 },
     );
 
-    // Observe matching controls in a new element and all of its descendants.
+    // Observe matching controls in an added element and its descendants.
     const observeControls = (root: HTMLElement) => {
-      if (root.matches(selector)) {
+      if (root.matches(selector) && !observedControls.has(root)) {
+        observedControls.add(root);
         buttonObserver.observe(root);
       }
 
-      root
-        .querySelectorAll<HTMLElement>(selector)
-        .forEach((control) => buttonObserver.observe(control));
+      root.querySelectorAll<HTMLElement>(selector).forEach((control) => {
+        if (observedControls.has(control)) return;
+
+        observedControls.add(control);
+        buttonObserver.observe(control);
+      });
     };
 
-    // Start observing the existing page controls.
+    // Begin observing controls already present in the page.
     observeControls(document.body);
 
-    // Catch controls added later, such as after filtering project cards.
+    // Observe controls inserted later, such as filtered project cards.
     const pageObserver = new MutationObserver((mutations) => {
       mutations.forEach((mutation) => {
         mutation.addedNodes.forEach((node) => {
@@ -89,10 +142,40 @@ export default function AOSProvider() {
 
     pageObserver.observe(document.body, { childList: true, subtree: true });
 
-    // Release both observers when the provider unmounts.
+    // Respect motion preference changes without leaving visible controls paused.
+    const handleMotionPreferenceChange = () => {
+      observedControls.forEach((control) => {
+        if (motionPreference.matches) {
+          stopAnimation(control);
+          return;
+        }
+
+        const bounds = control.getBoundingClientRect();
+        const isVisible =
+          bounds.bottom > 0 &&
+          bounds.right > 0 &&
+          bounds.top < window.innerHeight &&
+          bounds.left < window.innerWidth;
+
+        if (isVisible) {
+          startAnimation(control);
+        }
+      });
+    };
+
+    motionPreference.addEventListener("change", handleMotionPreferenceChange);
+
+    // Stop animations and release observers when the provider unmounts.
     return () => {
       pageObserver.disconnect();
       buttonObserver.disconnect();
+      motionPreference.removeEventListener(
+        "change",
+        handleMotionPreferenceChange,
+      );
+      activeAnimations.forEach((animation) => animation.cancel());
+      activeAnimations.clear();
+      observedControls.clear();
     };
   }, []);
 
