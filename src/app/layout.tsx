@@ -55,7 +55,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      data-theme="light"
       suppressHydrationWarning
       className={`${googleSansFlex.variable} ${poppins.variable} ${montserrat.variable} h-full antialiased`}
     >
