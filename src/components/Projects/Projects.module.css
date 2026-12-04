@@ -194,8 +194,10 @@
   box-shadow: 0 18px 44px var(--ambient-glow);
 }
 
-/* Crop screenshots cleanly within the browser preview frame. */
+/* Scale each screenshot to fill its responsive mockup frame. */
 .projects__preview-image {
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   object-position: center;
 }
@@ -209,7 +211,11 @@
     var(--surface-raised);
   position: relative;
   aspect-ratio: 16 / 9;
-  min-height: 12rem;
+  display: grid;
+  width: 100%;
+  grid-template-rows: 2rem minmax(0, 1fr);
+  aspect-ratio: 16 / 9;
+  min-height: 0;
 }
 
 .projects__browser-bar {
@@ -230,13 +236,14 @@
   opacity: 0.55;
 }
 
+/* Fit the placeholder preview content inside the responsive frame. */
 .projects__mockup-content {
   display: grid;
-  min-height: 10rem;
+  min-height: 0;
   align-content: center;
   justify-items: center;
-  gap: 0.65rem;
-  padding: 1.25rem;
+  gap: clamp(0.35rem, 1vw, 0.65rem);
+  padding: clamp(0.6rem, 2vw, 1.25rem);
 }
 
 .projects__mockup-block {
