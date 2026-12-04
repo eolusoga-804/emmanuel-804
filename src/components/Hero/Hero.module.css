@@ -74,6 +74,8 @@
   color: var(--text-muted);
   font-size: clamp(0.98rem, 1.5vw, 1.08rem);
   line-height: 1.75;
+  /* Fade the summary up after the shared first-load delay. */
+  animation: hero-summary-fade-up 800ms ease-out 1s both;
 }
 
 /* Keep the buttons centered while extending their theme-aware surface edge to edge. */
@@ -251,6 +253,19 @@
   }
 }
 
+/* Move the summary into place as it fades into view. */
+@keyframes hero-summary-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @media (max-width: 520px) {
   .hero {
     padding-top: 7rem;
@@ -279,6 +294,11 @@
 
   /* Keep the title visible immediately for visitors who reduce motion. */
   .hero__title {
+    animation: none;
+  }
+
+  /* Show the summary immediately when reduced motion is requested. */
+  .hero__summary {
     animation: none;
   }
 }
