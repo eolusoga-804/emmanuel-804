@@ -69,7 +69,8 @@
 
 /* Add responsive feedback on devices with a precise hover pointer. */
 @media (hover: hover) and (pointer: fine) {
-  .home-cta__action:hover {
+  .home-cta__action:hover,
+  .home-cta__action:focus-visible {
     transform: translateY(-2px);
     box-shadow: 0 12px 28px var(--ambient-glow);
     filter: brightness(1.08);
