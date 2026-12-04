@@ -24,7 +24,8 @@
   opacity: 0.09;
   pointer-events: none;
   white-space: nowrap;
-  animation: footer-watermark-drift 6s ease-in-out infinite alternate;
+  /* Complete each watermark animation cycle in one-third the time. */
+  animation: footer-watermark-drift 2s ease-in-out infinite alternate;
 }
 
 .footer__content {
