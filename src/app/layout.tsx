@@ -52,9 +52,11 @@ const personJsonLd = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  // Let Next.js manage smooth scrolling during route transitions.
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
       className={`${googleSansFlex.variable} ${poppins.variable} ${montserrat.variable} h-full antialiased`}
     >
