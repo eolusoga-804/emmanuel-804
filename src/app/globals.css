@@ -270,6 +270,40 @@ body [class*="loading-screen__eyebrow"] {
   font-size: 1.0125rem;
 }
 
+/* Bounce and shake visible buttons and button-styled links on a slow cycle. */
+.button-motion-in-view {
+  animation: button-bounce-shake 3.6s ease-in-out infinite;
+}
+
+/* Keep each movement small and separate from existing hover transforms. */
+@keyframes button-bounce-shake {
+  0%,
+  82%,
+  100% {
+    translate: 0 0;
+  }
+
+  85% {
+    translate: 0 -2px;
+  }
+
+  88% {
+    translate: -1px -4px;
+  }
+
+  91% {
+    translate: 1px -2px;
+  }
+
+  94% {
+    translate: -1px -1px;
+  }
+
+  97% {
+    translate: 1px 0;
+  }
+}
+
 @media (min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {
   :where(
     a,
