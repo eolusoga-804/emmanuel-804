@@ -78,6 +78,19 @@
   filter: drop-shadow(0 0 1rem currentColor);
 }
 
+/* Prepare a large, theme-aware primary icon behind each service card's copy. */
+.services__hover-icon {
+  position: absolute;
+  bottom: -12%;
+  left: -4%;
+  width: 82%;
+  max-height: 92%;
+  color: var(--color-accent);
+  opacity: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 0 1.4rem var(--ambient-glow));
+}
+
 /* Enlarge and position the primary symbol in each service card. */
 .services__artifact--primary {
   top: 1.1rem;
@@ -455,6 +468,28 @@
 
   .services__card {
     min-height: auto;
+  }
+}
+
+/* Reveal and continuously move the large service icon on wide pointer screens. */
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .services__card:hover .services__hover-icon,
+  .services__card:focus-within .services__hover-icon {
+    animation: service-hover-icon-drift 3.8s ease-in-out infinite;
+  }
+}
+
+/* Let the oversized icon drift gently while remaining behind the card copy. */
+@keyframes service-hover-icon-drift {
+  0%,
+  100% {
+    opacity: 0.12;
+    transform: translate(0, 0) rotate(-4deg) scale(0.98);
+  }
+
+  50% {
+    opacity: 0.2;
+    transform: translate(1rem, -0.5rem) rotate(3deg) scale(1.02);
   }
 }
 

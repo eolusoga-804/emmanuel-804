@@ -68,6 +68,13 @@ export default function Services() {
                     icon={icon}
                   />
                 ))}
+
+                {/* Reveal a large copy of the service's primary icon on wide-screen hover. */}
+                <FontAwesomeIcon
+                  className={styles["services__hover-icon"]}
+                  icon={serviceArtifacts[service.title][0]}
+                  aria-hidden="true"
+                />
               </div>
 
               {/* Keep the card number above the decorative symbols. */}
