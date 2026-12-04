@@ -26,6 +26,8 @@
   pointer-events: none;
   transform: translate(-55%, -50%);
   user-select: none;
+  /* Slowly pulse the 404 watermark in and out. */
+  animation: not-found-watermark-zoom 8s ease-in-out infinite;
 }
 
 /* Increase panel transparency while preserving contrast and text clarity. */
@@ -38,14 +40,26 @@
   border-radius: 1.5rem;
   box-shadow: var(--glass-shadow);
   text-align: center;
-  /* Keep the panel highly transparent while blurring the page behind it for legibility. */
-  background: color-mix(in srgb, var(--surface-raised) 12%, transparent);
+  /* Keep the panel readable while making its surface 40% more transparent. */
+  background: color-mix(in srgb, var(--surface-raised) 7.2%, transparent);
   backdrop-filter: blur(32px) saturate(1.3);
 }
 
 /* Retain watermark visibility without overpowering the dark-theme panel. */
 :global(html[data-theme="dark"]) .not-found__watermark {
   opacity: 0.1;
+}
+
+/* Enlarge and reduce the watermark continuously behind the message panel. */
+@keyframes not-found-watermark-zoom {
+  0%,
+  100% {
+    transform: translate(-55%, -50%) scale(0.94);
+  }
+
+  50% {
+    transform: translate(-55%, -50%) scale(1.06);
+  }
 }
 
 .not-found__eyebrow {
@@ -162,5 +176,10 @@
   .not-found__button-primary:hover,
   .not-found__button:hover {
     transform: none;
+  }
+
+  /* Stop the watermark pulse for visitors who reduce motion. */
+  .not-found__watermark {
+    animation: none;
   }
 }
