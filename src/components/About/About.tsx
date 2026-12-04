@@ -42,8 +42,12 @@ const slides = [
   {
     title: `${portfolioContent.aboutSection.certificatesLanguagesSlideTitle}`,
     body: [
-      ...portfolioContent.certificates.map((certificate) => `• ${certificate}`),
-      `${portfolioContent.aboutSection.languageListPrefix} ${portfolioContent.languages.join(" · ")}`,
+      // Format certificate entries with an explicit Unicode bullet.
+      ...portfolioContent.certificates.map(
+        (certificate) => `\u2022 ${certificate}`,
+      ),
+      // Separate language names with an explicit Unicode middle dot.
+      `${portfolioContent.aboutSection.languageListPrefix} ${portfolioContent.languages.join(" \u00B7 ")}`,
     ].join("\n"),
   },
 ];
