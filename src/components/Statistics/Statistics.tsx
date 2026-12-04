@@ -143,14 +143,21 @@ export default function Statistics() {
 
         {/* Render both fixed profile facts and the live project total. */}
         <ul className={styles["statistics__grid"]}>
-          {statistics.map((statistic) => {
+          {statistics.map((statistic, index) => {
             const value =
               statistic.source === "projects"
                 ? portfolioContent.projects.length
                 : statistic.value;
 
             return (
-              <li className={styles["statistics__card"]} key={statistic.label}>
+              // {/* Reveal Statistics cards with a 500 ms stagger as they enter view. */}
+              <li
+                className={styles["statistics__card"]}
+                key={statistic.label}
+                data-aos="fade-up"
+                data-aos-delay={index * 500}
+                suppressHydrationWarning
+              >
                 <StatisticCounter
                   value={value}
                   locale={portfolioContent.statisticsSection.numberLocale}
