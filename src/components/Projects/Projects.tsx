@@ -263,9 +263,12 @@ export default function Projects({ view }: ProjectsProps) {
               className={styles["projects__featured-section"]}
               aria-labelledby="projects-featured-title"
             >
+              {/* Apply the shared zoom-in effect to the featured-projects heading. */}
               <h3
                 className={styles["projects__section-title"]}
                 id="projects-featured-title"
+                data-aos="zoom-in"
+                suppressHydrationWarning
               >
                 {portfolioContent.projectsSection.featuredSectionTitle}
               </h3>
@@ -279,9 +282,12 @@ export default function Projects({ view }: ProjectsProps) {
               className={styles["projects__catalog"]}
               aria-labelledby="projects-catalog-title"
             >
+              {/* Apply the shared zoom-in effect to the project-catalog heading. */}
               <h3
                 className={styles["projects__section-title"]}
                 id="projects-catalog-title"
+                data-aos="zoom-in"
+                suppressHydrationWarning
               >
                 {portfolioContent.projectsSection.catalogSectionTitle}
               </h3>
