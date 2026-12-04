@@ -178,7 +178,7 @@ export default function Hero() {
               <button
                 className={styles["hero__button--secondary"]}
                 type="button"
-                aria-label="Close CV preview"
+                aria-label={portfolioContent.hero.closeResumeLabel}
                 onClick={() => resumeDialogRef.current?.close()}
               >
                 {portfolioContent.hero.closeResumeLabel}
