@@ -62,13 +62,24 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <Script id="theme-init" strategy="beforeInteractive">
-          {`try {
+          {`// Read the visitor's local hour to select a first-visit theme.
+          const localHour = new Date().getHours();
+          const timeBasedTheme =
+            localHour >= 18 || localHour < 6 ? "dark" : "light";
+
+          try {
+            // Keep an explicit saved theme choice as the priority.
             const savedTheme = localStorage.getItem("${portfolioContent.floatingControls.themeStorageKey}");
-            if (savedTheme === "light" || savedTheme === "dark") {
-              document.documentElement.dataset.theme = savedTheme;
-            }
+            const selectedTheme =
+              savedTheme === "light" || savedTheme === "dark"
+                ? savedTheme
+                : timeBasedTheme;
+
+            // Apply the saved or time-based theme before the page hydrates.
+            document.documentElement.dataset.theme = selectedTheme;
           } catch {
-            // Keep the default light theme when storage is unavailable.
+            // Use local time when browser storage is unavailable.
+            document.documentElement.dataset.theme = timeBasedTheme;
           }`}
         </Script>
         <script
