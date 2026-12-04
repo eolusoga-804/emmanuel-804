@@ -28,7 +28,14 @@ export default function DevelopmentPhilosophy() {
 
         <ol className={styles["philosophy__list"]}>
           {portfolioContent.philosophy.map((principle, index) => (
-            <li className={styles["philosophy__item"]} key={principle.title}>
+            // {/* Reveal each philosophy card from the right with a 500 ms stagger. */}
+            <li
+              className={styles["philosophy__item"]}
+              key={principle.title}
+              data-aos="fade-right"
+              data-aos-delay={index * 500}
+              suppressHydrationWarning
+            >
               <span className={styles["philosophy__number"]} aria-hidden="true">
                 {String(index + 1).padStart(
                   portfolioContent.philosophySection.numberDigits,
