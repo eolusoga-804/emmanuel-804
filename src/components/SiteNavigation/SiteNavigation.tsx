@@ -156,10 +156,11 @@ export default function SiteNavigation() {
 
             <nav aria-label={portfolioContent.navigation.mobileLabel}>
               <ul className={styles["site-nav__panel-list"]}>
-                {portfolioContent.navigation.items.map((item) => (
+                {/* Focus the first navigation destination when the panel opens. */}
+                {portfolioContent.navigation.items.map((item, index) => (
                   <li key={item.href}>
                     <a
-                      ref={firstPanelLinkRef}
+                      ref={index === 0 ? firstPanelLinkRef : undefined}
                       className={styles["site-nav__panel-link"]}
                       href={item.href}
                       onClick={closePanel}
