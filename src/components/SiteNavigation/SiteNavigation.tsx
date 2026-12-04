@@ -28,9 +28,11 @@ export default function SiteNavigation() {
   useEffect(() => {
     if (!isPanelOpen) return;
 
+    const previousRootOverflow = document.documentElement.style.overflow;
     const previousBodyOverflow = document.body.style.overflow;
     const mobilePanelQuery = window.matchMedia("(max-width: 959px)");
 
+    document.documentElement.style.overflow = "hidden";
     document.body.style.overflow = "hidden";
 
     // Close the panel if the viewport changes to the desktop navigation layout.
@@ -42,8 +44,9 @@ export default function SiteNavigation() {
 
     mobilePanelQuery.addEventListener("change", closePanelOnDesktop);
 
-    // Restore the page's previous scroll behavior when the panel closes.
+    // Restore both elements' previous scrolling styles when the panel closes.
     return () => {
+      document.documentElement.style.overflow = previousRootOverflow;
       document.body.style.overflow = previousBodyOverflow;
       mobilePanelQuery.removeEventListener("change", closePanelOnDesktop);
     };
