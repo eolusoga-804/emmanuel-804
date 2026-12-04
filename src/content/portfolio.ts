@@ -188,6 +188,8 @@ export const portfolioContent = {
     // Feature Task 2 from the internship collection as Tasks Manager.
     {
       title: "Tasks Manager",
+      // Use the supplied screenshot for this project's preview.
+      image: "/images/projects/tasks-manager.webp",
       summary:
         "An installable task manager for creating, organizing, reordering, and tracking tasks with categories, due dates, search, filtering, and sorting.",
       featured: true,
@@ -207,6 +209,8 @@ export const portfolioContent = {
     // Feature Task 3 from the internship collection as MyForecast.
     {
       title: "MyForecast",
+      // Use the supplied screenshot for this project's preview.
+      image: "/images/projects/myforecast.webp",
       summary:
         "A responsive weather dashboard with current conditions, forecasts, climate details, location-related articles, and an installable PWA experience.",
       featured: true,
@@ -226,6 +230,8 @@ export const portfolioContent = {
     // Feature Task 4 from the internship collection as the online storefront.
     {
       title: "Emmanuel#804 Online Store",
+      // Use the supplied screenshot for this project's preview.
+      image: "/images/projects/online-store.webp",
       summary:
         "A responsive storefront with product search and filtering, persistent cart management, and a simulated checkout flow.",
       featured: true,
@@ -245,6 +251,8 @@ export const portfolioContent = {
     // Include the React single-page VS4 Autos project from its repository.
     {
       title: "VS4 Autos React Prototype",
+      // Use the supplied screenshot for this project's preview.
+      image: "/images/projects/vs4-autos-react-prototype.webp",
       summary:
         "A React website with dedicated home, about, services, contact, and not-found pages.",
       featured: false,
@@ -263,6 +271,8 @@ export const portfolioContent = {
     // Describe SecureFlow as the fictional cybersecurity demo stated in its README.
     {
       title: "SecureFlow Hosting",
+      // Use the supplied screenshot for this project's preview.
+      image: "/images/projects/secureflow-hosting.webp",
       summary:
         "A fictional cybersecurity website concept demonstrating responsive layouts, interface interactions, accessibility, and search metadata.",
       featured: false,
@@ -275,6 +285,8 @@ export const portfolioContent = {
     // Add the digital services business website concept.
     {
       title: "Aurevia Digital",
+      // Use the supplied screenshot for this project's preview.
+      image: "/images/projects/aurevia-digital.webp",
       summary:
         "A responsive website concept for a digital services brand, built around service information and client-facing presentation.",
       featured: false,
@@ -299,6 +311,8 @@ export const portfolioContent = {
     // Distinguish the standalone vanilla JavaScript weather app from Task 3 MyForecast.
     {
       title: "MyForecast Vanilla Weather App",
+      // Use the supplied screenshot for this project's preview.
+      image: "/images/projects/myforecast-vanilla.webp",
       summary:
         "A lightweight weather application built with native web technologies and WeatherAPI, including current conditions and forecast information.",
       featured: false,
@@ -311,6 +325,8 @@ export const portfolioContent = {
     // Include the profile-card site as a standalone personal branding project.
     {
       title: "Developer Profile Card",
+      // Use the supplied screenshot for this project's preview.
+      image: "/images/projects/developer-profile-card.webp",
       summary:
         "A personal profile website presenting Emmanuel's frontend, React, UI/UX, and graphic design background.",
       featured: false,
@@ -323,6 +339,8 @@ export const portfolioContent = {
     // Describe the apartment project from its page title and metadata.
     {
       title: "GL Apartments",
+      // Use the supplied screenshot for this project's preview.
+      image: "/images/projects/gl-apartments.webp",
       summary:
         "A website for a three-bedroom shortlet apartment in Obanikoro, Lagos, with information about its amenities and accommodation.",
       featured: false,
@@ -335,6 +353,8 @@ export const portfolioContent = {
     // Add the separate TypeScript VS4 Autos mobile mechanic website.
     {
       title: "VS4 Autos Mobile Mechanic Website",
+      // Use the supplied screenshot for this project's preview.
+      image: "/images/projects/vs4-autos-mobile-mechanic.webp",
       summary:
         "A responsive mobile mechanic website describing servicing, repairs, brakes, and diagnostics across High Peak and Greater Manchester.",
       featured: false,

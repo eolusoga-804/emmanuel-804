@@ -178,6 +178,12 @@
   box-shadow: 0 18px 44px var(--ambient-glow);
 }
 
+/* Crop screenshots cleanly within the browser preview frame. */
+.projects__preview-image {
+  object-fit: cover;
+  object-position: center;
+}
+
 .projects__mockup {
   overflow: hidden;
   border: 1px solid var(--border-subtle);
@@ -185,6 +191,9 @@
   background:
     radial-gradient(circle at 80% 20%, var(--ambient-glow), transparent 42%),
     var(--surface-raised);
+  position: relative;
+  aspect-ratio: 16 / 9;
+  min-height: 12rem;
 }
 
 .projects__browser-bar {

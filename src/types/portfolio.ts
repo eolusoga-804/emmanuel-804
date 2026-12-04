@@ -18,6 +18,8 @@ export type Project = {
   caseStudyUrl: string | null;
   liveUrl: string | null;
   githubUrl: string | null;
+  // Store an optional local screenshot for the project card preview.
+  image?: string;
 };
 
 export type ContactLink = {

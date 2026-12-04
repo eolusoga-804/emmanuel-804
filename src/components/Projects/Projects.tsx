@@ -24,6 +24,7 @@ import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import type { Project } from "@/types/portfolio";
 import { portfolioContent } from "@/content/portfolio";
+import Image from "next/image";
 import styles from "./Projects.module.css";
 
 type ProjectsProps = {
@@ -105,20 +106,41 @@ export default function Projects({ view }: ProjectsProps) {
       key={project.title}
       style={{ "--project-hue": getProjectHue(project.title) } as CSSProperties}
     >
-      {/* Keep the current placeholder preview until project imagery is added. */}
+      {/* Render an optimized screenshot when available, otherwise keep the browser mockup. */}
       <div className={styles["projects__mockup"]} aria-hidden="true">
-        <div className={styles["projects__browser-bar"]}>
-          <span />
-          <span />
-          <span />
-        </div>
-        <div className={styles["projects__mockup-content"]}>
-          <span className={styles["projects__mockup-block"]} />
-          <span className={styles["projects__mockup-line"]} />
-          <span className={styles["projects__mockup-line"]} />
-          <span className={styles["projects__mockup-button"]} />
-        </div>
+        {project.image ? (
+          <Image
+            className={styles["projects__preview-image"]}
+            src={project.image}
+            alt=""
+            fill
+            sizes="(max-width: 620px) 88vw, (max-width: 900px) 42vw, 24vw"
+            loading="lazy"
+          />
+        ) : (
+          <>
+            {/* Preserve the mock browser preview for projects without screenshots. */}
+            <div className={styles["projects__browser-bar"]}>
+              <span />
+              <span />
+              <span />
+            </div>
+            <div className={styles["projects__mockup-content"]}>
+              <span className={styles["projects__mockup-block"]} />
+              <span className={styles["projects__mockup-line"]} />
+              <span className={styles["projects__mockup-line"]} />
+              <span className={styles["projects__mockup-button"]} />
+            </div>
+          </>
+        )}
       </div>
+
+      {/* Show preview status only when a project still uses the placeholder. */}
+      {!project.image && (
+        <p className={styles["projects__preview-note"]}>
+          {portfolioContent.projectsSection.previewUnavailableLabel}
+        </p>
+      )}
 
       <p className={styles["projects__preview-note"]}>
         {portfolioContent.projectsSection.previewUnavailableLabel}
