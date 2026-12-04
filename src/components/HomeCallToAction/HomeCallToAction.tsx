@@ -16,11 +16,14 @@ export default function HomeCallToAction() {
       aria-labelledby="home-cta-title"
     >
       <div className={styles["home-cta__panel"]}>
-        <p className={styles["home-cta__eyebrow"]}>{content.eyebrow}</p>
-        <h2 className={styles["home-cta__title"]} id="home-cta-title">
-          {content.title}
-        </h2>
-        <p className={styles["home-cta__message"]}>{content.message}</p>
+        {/* Animate the CTA section heading with the shared zoom-in treatment. */}
+        <header data-aos="zoom-in" suppressHydrationWarning>
+          <p className={styles["home-cta__eyebrow"]}>{content.eyebrow}</p>
+          <h2 className={styles["home-cta__title"]} id="home-cta-title">
+            {content.title}
+          </h2>
+          <p className={styles["home-cta__message"]}>{content.message}</p>
+        </header>
 
         {/* Link directly to the existing contact page. */}
         <Link className={styles["home-cta__action"]} href={content.actionHref}>
