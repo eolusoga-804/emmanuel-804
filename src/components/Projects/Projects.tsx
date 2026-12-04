@@ -99,7 +99,7 @@ export default function Projects({ view }: ProjectsProps) {
     portfolioContent.projectsSection.portfolioRequestMessage,
   )}`;
 
-  // Render a project card and use its index for Home-only entrance effects.
+  // Render project cards with entrance effects that match their page view.
   const renderProjectCard = (project: Project, index: number) => (
     /* Animate Home featured cards in a repeating left, down, right sequence. */
     <article
@@ -109,10 +109,10 @@ export default function Projects({ view }: ProjectsProps) {
       data-aos={
         isHomeView
           ? ["fade-left", "fade-down", "fade-right"][index % 3]
-          : undefined
+          : "zoom-in-up"
       }
-      data-aos-delay={isHomeView ? index * 500 : undefined}
-      suppressHydrationWarning={isHomeView}
+      data-aos-delay={index * 500}
+      suppressHydrationWarning
     >
       {/* Render an optimized screenshot when available, otherwise keep the browser mockup. */}
       <div className={styles["projects__mockup"]} aria-hidden="true">
