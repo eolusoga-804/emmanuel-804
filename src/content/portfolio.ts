@@ -779,6 +779,8 @@ export const portfolioContent = {
     educationSlideTitle: "Education",
     certificatesLanguagesSlideTitle: "Certificates and Languages",
     languageListPrefix: "Languages:",
+    // Keep the carousel counter format editable with the other About content.
+    slideCounterDigits: 2,
   },
 
   skillsSection: {

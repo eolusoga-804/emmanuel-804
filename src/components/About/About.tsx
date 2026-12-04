@@ -120,8 +120,16 @@ export default function About() {
               aria-live="polite"
             >
               <span className={styles["about__slide-count"]}>
-                {String(activeIndex + 1).padStart(2, "0")} /{" "}
-                {String(slides.length).padStart(2, "0")}
+                {/* Format both counter values from the About configuration. */}
+                {String(activeIndex + 1).padStart(
+                  portfolioContent.aboutSection.slideCounterDigits,
+                  "0",
+                )}{" "}
+                /{" "}
+                {String(slides.length).padStart(
+                  portfolioContent.aboutSection.slideCounterDigits,
+                  "0",
+                )}
               </span>
 
               <h3 className={styles["about__slide-title"]}>

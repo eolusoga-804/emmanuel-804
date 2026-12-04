@@ -264,6 +264,8 @@ export type PortfolioContent = {
     educationSlideTitle: string;
     certificatesLanguagesSlideTitle: string;
     languageListPrefix: string;
+    // Configure how many digits the carousel slide counter displays.
+    slideCounterDigits: number;
   };
   skillsSection: {
     eyebrow: string;
