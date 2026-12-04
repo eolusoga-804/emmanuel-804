@@ -89,36 +89,39 @@ export default function Hero() {
       aria-labelledby="hero-title"
     >
       <div className={styles["hero__content"]}>
-        <p className={styles["hero__eyebrow"]}>
-          <span
-            className={styles["hero__availability-dot"]}
-            aria-hidden="true"
-          />
-          {portfolioContent.hero.availabilityPrefix}{" "}
-          {portfolioContent.identity.availability.join(" \u00B7 ")}
-        </p>
+        {/* Animate the Hero introduction with the shared zoom-in treatment. */}
+        <header data-aos="zoom-in" suppressHydrationWarning>
+          <p className={styles["hero__eyebrow"]}>
+            <span
+              className={styles["hero__availability-dot"]}
+              aria-hidden="true"
+            />
+            {portfolioContent.hero.availabilityPrefix}{" "}
+            {portfolioContent.identity.availability.join(" \u00B7 ")}
+          </p>
 
-        <h1 className={styles["hero__title"]} id="hero-title">
-          {portfolioContent.identity.fullName}
-        </h1>
+          <h1 className={styles["hero__title"]} id="hero-title">
+            {portfolioContent.identity.fullName}
+          </h1>
 
-        <p className={styles["hero__role"]}>
-          <span className={styles["hero__role-label"]}>
-            {portfolioContent.hero.roleLead}
-          </span>
-          <span aria-label={portfolioContent.identity.primaryTitle}>
-            <span aria-hidden="true">{visibleTitle}</span>
-            {!prefersReducedMotion && (
-              <span className={styles["hero__caret"]} aria-hidden="true">
-                |
-              </span>
-            )}
-          </span>
-        </p>
+          <p className={styles["hero__role"]}>
+            <span className={styles["hero__role-label"]}>
+              {portfolioContent.hero.roleLead}
+            </span>
+            <span aria-label={portfolioContent.identity.primaryTitle}>
+              <span aria-hidden="true">{visibleTitle}</span>
+              {!prefersReducedMotion && (
+                <span className={styles["hero__caret"]} aria-hidden="true">
+                  |
+                </span>
+              )}
+            </span>
+          </p>
 
-        <p className={styles["hero__summary"]}>
-          {portfolioContent.heroSummary}
-        </p>
+          <p className={styles["hero__summary"]}>
+            {portfolioContent.heroSummary}
+          </p>
+        </header>
 
         <div className={styles["hero__actions"]}>
           <a className={styles["hero__button--primary"]} href="#contact">
