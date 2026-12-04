@@ -38,6 +38,7 @@ export default function GlobalNotFound() {
     <html
       lang="en"
       data-theme="light"
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
       className={`${googleSansFlex.variable} ${poppins.variable} ${montserrat.variable}`}
     >
