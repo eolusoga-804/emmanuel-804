@@ -1,0 +1,175 @@
+/* Keep the guide trigger available without affecting page layout. */
+.website-guide__trigger {
+  position: fixed;
+  z-index: 1400;
+  right: 1rem;
+  bottom: 1rem;
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+  border: 1px solid var(--border-subtle);
+  border-radius: 50%;
+  background: var(--surface-raised);
+  color: var(--text-primary);
+  box-shadow: var(--glass-shadow);
+  cursor: pointer;
+  transition:
+    color 180ms ease,
+    background-color 180ms ease,
+    transform 180ms ease;
+}
+
+/* Make the guide button visibly interactive for pointer and keyboard users. */
+.website-guide__trigger:hover,
+.website-guide__trigger:focus-visible {
+  background: var(--color-secondary);
+  color: white;
+  transform: translateY(-2px);
+}
+
+/* Place the tour overlay above the site while leaving a spotlight opening. */
+.website-guide {
+  position: fixed;
+  z-index: 1390;
+  inset: 0;
+}
+
+/* Blur and dim the page outside the highlighted section. */
+.website-guide__top,
+.website-guide__bottom,
+.website-guide__left,
+.website-guide__right {
+  position: fixed;
+  background: rgb(4 7 14 / 62%);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+}
+
+/* Cover the viewport above the highlighted region. */
+.website-guide__top {
+  inset: 0 0 auto;
+  width: 100%;
+}
+
+/* Cover the viewport below the highlighted region. */
+.website-guide__bottom {
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+
+/* Cover the area left of the highlighted region. */
+.website-guide__left {
+  left: 0;
+}
+
+/* Cover the area right of the highlighted region. */
+.website-guide__right {
+  right: 0;
+}
+
+/* Outline the spotlight and block clicks passing through it. */
+.website-guide__spotlight {
+  position: fixed;
+  border: 2px solid var(--color-accent);
+  border-radius: 1rem;
+  box-shadow:
+    0 0 0 3px rgb(255 255 255 / 72%),
+    0 0 28px color-mix(in srgb, var(--color-accent), transparent 20%);
+  pointer-events: auto;
+}
+
+/* Position the tip card above the blurred overlay. */
+.website-guide__tooltip {
+  position: fixed;
+  z-index: 1401;
+  width: min(22.5rem, calc(100vw - 2rem));
+  padding: 1.25rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 1rem;
+  background: var(--surface-raised);
+  color: var(--text-primary);
+  box-shadow: var(--glass-shadow);
+}
+
+/* Align the tip counter and close control on one row. */
+.website-guide__topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+/* Style the close control as a clear keyboard and pointer target. */
+.website-guide__close {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border: 1px solid var(--border-subtle);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+/* Set readable heading spacing inside the tooltip. */
+.website-guide__tooltip h2 {
+  margin: 0.75rem 0 0.5rem;
+  font-size: 1.2rem;
+}
+
+/* Keep guide descriptions compact and readable. */
+.website-guide__tooltip p {
+  margin: 0;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+/* Keep previous and next controls grouped at the bottom of the card. */
+.website-guide__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.65rem;
+  margin-top: 1.25rem;
+}
+
+/* Give guide controls a consistent button shape and focus state. */
+.website-guide__actions button {
+  min-width: 5rem;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.65rem;
+  background: var(--surface-background);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+/* Highlight the forward action and expose disabled state clearly. */
+.website-guide__actions button:last-child {
+  border-color: var(--color-secondary);
+  background: var(--color-secondary);
+  color: white;
+}
+
+.website-guide__actions button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+/* Keep the tip card inside the viewport on smaller phones. */
+@media (max-width: 420px) {
+  .website-guide__tooltip {
+    left: 1rem !important;
+    width: calc(100vw - 2rem);
+  }
+}
+
+/* Remove motion if the visitor requests reduced animation. */
+@media (prefers-reduced-motion: reduce) {
+  .website-guide__trigger {
+    transition: none;
+  }
+}

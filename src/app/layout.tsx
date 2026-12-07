@@ -6,6 +6,7 @@ import LoadingScreen from "@/components/LoadingScreen/LoadingScreen";
 import BackgroundEffects from "@/components/BackgroundEffects/BackgroundEffects";
 import FloatingControls from "@/components/FloatingControls/FloatingControls";
 import SiteNavigation from "@/components/SiteNavigation/SiteNavigation";
+import WebsiteGuide from "@/components/WebsiteGuide/WebsiteGuide";
 
 import "aos/dist/aos.css";
 import AOSProvider from "@/components/AOSProvider/AOSProvider";
@@ -97,6 +98,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             {children}
           </div>
           <FloatingControls />
+          {/* Keep the site guide available above the shared page content. */}
+          <WebsiteGuide />
         </div>
       </body>
     </html>
