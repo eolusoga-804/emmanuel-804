@@ -1,7 +1,7 @@
-/* Keep the guide trigger available without affecting page layout. */
+/* Keep the guide launcher available without changing page layout. */
 .website-guide__trigger {
   position: fixed;
-  z-index: 1400;
+  z-index: 1380;
   right: 1rem;
   bottom: 1rem;
   display: grid;
@@ -20,7 +20,7 @@
     transform 180ms ease;
 }
 
-/* Make the guide button visibly interactive for pointer and keyboard users. */
+/* Make the launcher visibly interactive for pointer and keyboard users. */
 .website-guide__trigger:hover,
 .website-guide__trigger:focus-visible {
   background: var(--color-secondary);
@@ -28,14 +28,14 @@
   transform: translateY(-2px);
 }
 
-/* Place the tour overlay above the site while leaving a spotlight opening. */
+/* Place the guide overlay over the site content. */
 .website-guide {
   position: fixed;
   z-index: 1390;
   inset: 0;
 }
 
-/* Blur and dim the page outside the highlighted section. */
+/* Blur and dim the page outside the highlighted area. */
 .website-guide__top,
 .website-guide__bottom,
 .website-guide__left,
@@ -46,30 +46,30 @@
   -webkit-backdrop-filter: blur(7px);
 }
 
-/* Cover the viewport above the highlighted region. */
+/* Cover the viewport above the highlighted target. */
 .website-guide__top {
   inset: 0 0 auto;
   width: 100%;
 }
 
-/* Cover the viewport below the highlighted region. */
+/* Cover the viewport below the highlighted target. */
 .website-guide__bottom {
   right: 0;
   bottom: 0;
   left: 0;
 }
 
-/* Cover the area left of the highlighted region. */
+/* Cover the viewport left of the highlighted target. */
 .website-guide__left {
   left: 0;
 }
 
-/* Cover the area right of the highlighted region. */
+/* Cover the viewport right of the highlighted target. */
 .website-guide__right {
   right: 0;
 }
 
-/* Outline the spotlight and block clicks passing through it. */
+/* Outline the target and block interaction through the spotlight. */
 .website-guide__spotlight {
   position: fixed;
   border: 2px solid var(--color-accent);
@@ -80,11 +80,13 @@
   pointer-events: auto;
 }
 
-/* Position the tip card above the blurred overlay. */
+/* Keep the tip readable and scrollable on short viewports. */
 .website-guide__tooltip {
   position: fixed;
   z-index: 1401;
   width: min(22.5rem, calc(100vw - 2rem));
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
   padding: 1.25rem;
   border: 1px solid var(--border-subtle);
   border-radius: 1rem;
@@ -93,7 +95,7 @@
   box-shadow: var(--glass-shadow);
 }
 
-/* Align the tip counter and close control on one row. */
+/* Align the step counter and close control. */
 .website-guide__topline {
   display: flex;
   align-items: center;
@@ -102,7 +104,7 @@
   font-size: 0.8rem;
 }
 
-/* Style the close control as a clear keyboard and pointer target. */
+/* Provide a clear, round close target. */
 .website-guide__close {
   display: grid;
   width: 2rem;
@@ -115,7 +117,7 @@
   cursor: pointer;
 }
 
-/* Set readable heading spacing inside the tooltip. */
+/* Keep the heading distinct from the description. */
 .website-guide__tooltip h2 {
   margin: 0.75rem 0 0.5rem;
   font-size: 1.2rem;
@@ -128,7 +130,7 @@
   line-height: 1.55;
 }
 
-/* Keep previous and next controls grouped at the bottom of the card. */
+/* Group the back and next actions at the bottom of the tip. */
 .website-guide__actions {
   display: flex;
   justify-content: flex-end;
@@ -136,7 +138,7 @@
   margin-top: 1.25rem;
 }
 
-/* Give guide controls a consistent button shape and focus state. */
+/* Give both guide actions a consistent focusable button shape. */
 .website-guide__actions button {
   min-width: 5rem;
   padding: 0.6rem 0.85rem;
@@ -147,7 +149,7 @@
   cursor: pointer;
 }
 
-/* Highlight the forward action and expose disabled state clearly. */
+/* Highlight the forward action and show when an action is unavailable. */
 .website-guide__actions button:last-child {
   border-color: var(--color-secondary);
   background: var(--color-secondary);
@@ -159,15 +161,13 @@
   opacity: 0.45;
 }
 
-/* Keep the tip card inside the viewport on smaller phones. */
-@media (max-width: 420px) {
-  .website-guide__tooltip {
-    left: 1rem !important;
-    width: calc(100vw - 2rem);
-  }
+/* Preserve a visible keyboard focus indicator for guide controls. */
+.website-guide button:focus-visible {
+  outline: 3px solid var(--focus-color);
+  outline-offset: 3px;
 }
 
-/* Remove motion if the visitor requests reduced animation. */
+/* Avoid launcher motion when reduced motion is requested. */
 @media (prefers-reduced-motion: reduce) {
   .website-guide__trigger {
     transition: none;
